@@ -1,4 +1,224 @@
 export const pageStrings = {
+
+  "깨알 홈에서 전체 감시와 앱별 감시 상태, 규칙 및 일정을 확인하는 화면": [
+    "KAEALert Home showing overall monitoring, per-app monitoring, rules and schedules",
+    "全体監視とアプリ別の監視状態、ルールとスケジュールを表示したホーム画面"
+  ],
+  "깨알 홈 · Compose 검토 화면, 예시 데이터": [
+    "KAEALert Home · Compose preview with sample data",
+    "KAEALert ホーム · サンプルデータを使った Compose 検証画面"
+  ],
+  "감시할 Android 앱과 알림 조건을 정하세요. 제목이나 본문이 조건에 맞으면 깨알이 알람을 울립니다. 일정으로 규칙이 적용되는 시간을 정할 수 있습니다.": [
+    "Choose which Android apps to monitor and what to look for. KAEALert sounds an alarm when the title or body meets your conditions. Schedules define when rules apply.",
+    "監視するAndroidアプリと通知の条件を選びます。タイトルや本文が条件に一致するとアラームが鳴ります。スケジュールでルールの適用時間を設定できます。"
+  ],
+  ">개인정보</a>\n      </nav>": [
+    "Privacy",
+    "プライバシー"
+  ],
+  "개인정보": [
+    "Privacy",
+    "プライバシー"
+  ],
+  "규칙만 만들거나, 일정을 추가해 규칙이 적용되는 시간을 정하세요.": [
+    "Create a rule, or add a schedule to choose when it applies.",
+    "ルールを作成するか、適用時間を指定するスケジュールを追加します。"
+  ],
+  "사용 방법과 호환성": [
+    "Instructions and compatibility",
+    "使い方と互換性"
+  ],
+  "일반 규칙과 고급 규칙을 묶을 수 있습니다. 이전 앱의 가져오기와 호환이 필요하면 고급 옵션에서 형식을 선택하세요.": [
+    "Combine standard and advanced rules. For compatibility with an older app, select a format in Advanced options.",
+    "通常ルールと高度なルールをまとめられます。旧版アプリとの互換性が必要な場合は、高度な設定で形式を選んでください。"
+  ],
+  "JSON 검사 및 기존 단일 규칙 불러오기": [
+    "Validate JSON or load a single rule",
+    "JSONを検証・単一ルールを読み込む"
+  ],
+  "JSON 붙여넣기</label>": [
+    "Paste JSON",
+    "JSONを貼り付け"
+  ],
+  "JSON 붙여넣기": [
+    "Paste JSON",
+    "JSONを貼り付け"
+  ],
+  "이 옵션을 끄면 이전 호환용 v3 묶음을 만듭니다. 가져온 고급 묶음의 새 규칙과 일정은 꺼진 상태로 저장됩니다.": [
+    "Turn this off to create a legacy v3 bundle. New rules and schedules from an advanced bundle are imported disabled.",
+    "オフにすると旧版互換のv3形式になります。高度なバンドルの新しいルールとスケジュールは無効で保存されます。"
+  ],
+  "패턴이 필요하면 정규식을 사용하세요. 예를 들어": [
+    "Use a regular expression when you need a pattern. For example,",
+    "パターンが必要なら正規表現を使います。たとえば"
+  ],
+  "선택하면 이름·감시 범위·조건·동작을 담은 규칙을 만듭니다.": [
+    "creates a rule with a name, scope, conditions and action.",
+    "を選ぶと名前、範囲、条件、動作を含むルールを作成します。"
+  ],
+  "선택하면 이름·시간대·시간 구간 또는 반복 설정을 담은 일정을 만듭니다.": [
+    "creates a schedule with a name, time zone and intervals or recurrence.",
+    "を選ぶと名前、タイムゾーン、時間帯または繰り返しを含むスケジュールを作成します。"
+  ],
+  "을 함께 선택하면 새 규칙에 새 일정을 연결합니다.": [
+    "links the new schedule to the new rule.",
+    "を選ぶと新しいルールに新しいスケジュールを紐付けます。"
+  ],
+  "를 누릅니다. 지원되는 단일 규칙 JSON은 입력 화면으로 불러와 수정할 수 있습니다.": [
+    "to generate the file. Load a supported single-rule JSON file to edit it.",
+    "を押します。対応する単一ルールのJSONは入力画面で編集できます。"
+  ],
+  "깨알이 지원하는 규칙 JSON만 가져올 수 있습니다. 이전 업무 전용 키나 조건은 지원하지 않습니다. 백업은 앱의 복원 메뉴에서 열며, 지원하지 않는 파일은 데이터 교체 전에 거부됩니다.": [
+    "Import only rule JSON supported by KAEALert. Legacy work-specific keys and conditions are unsupported. Open a backup in Restore. Unsupported files are rejected before data is replaced.",
+    "対応するルールJSONのみインポートできます。旧業務専用キーや条件には対応していません。バックアップは復元メニューで開き、非対応ファイルはデータ置換前に拒否されます。"
+  ],
+  "고급 묶음에서 일반·제외 규칙, 최초 몇 건 무시, 대상별 재알람 대기와 일정을 조합할 수 있습니다. 새 항목은 꺼진 상태로 추가됩니다. 감시할 앱을 등록하고 필요한 규칙·일정과 감시를 켜세요.": [
+    "An advanced bundle can include standard and exclusion rules, initial-event suppression, per-target waiting and schedules. New items are imported disabled. Add the app to monitor, then turn on the rules, schedules and monitoring you need.",
+    "高度なバンドルでは通常・除外ルール、最初の数件の抑制、対象別の待機とスケジュールを組み合わせられます。新しい項目は無効で追加されます。監視アプリを登録し、必要な設定と監視を有効にしてください。"
+  ],
+  "이미 저장한 일정에 규칙을 연결하려면?": [
+    "How do I link a saved schedule to a rule?",
+    "保存済みのスケジュールをルールに紐付けるには？"
+  ],
+  "깨알에서 규칙을 열어 일정을 선택하세요. 웹에서 규칙과 일정을 함께 만들면 새 일정에 새 규칙이 연결됩니다.": [
+    "Open the rule in KAEALert and select the schedule. Creating both in the builder links the new rule to the new schedule.",
+    "アプリでルールを開いてスケジュールを選びます。ウェブで両方を作成すると、新しいスケジュールに新しいルールが紐付きます。"
+  ],
+  "가져오기가 안 되면 무엇을 확인하나요?": [
+    "What should I check if import fails?",
+    "インポートできないときは？"
+  ],
+  "규칙 생성기의 JSON 검사로 파일을 확인하세요. 앱에서 형식을 지원하지 않는다고 나오면 비공개 테스트에 참여한 계정으로 Google Play의 업데이트를 확인하세요.": [
+    "Use Validate JSON in the rule builder. If the app reports an unsupported format, check for an update on Google Play using your enrolled account.",
+    "ルール作成ツールのJSON検証で確認します。非対応と表示されたら、参加アカウントでGoogle Playの更新を確認してください。"
+  ],
+  "일정이 포함된 파일을 가져올 수 없다면?": [
+    "What if the app cannot import a schedule file?",
+    "スケジュールを含むファイルを取り込めないときは？"
+  ],
+  "설치된 앱이 규칙만 가져올 수 있다면 웹에서 규칙만 만들고, 일정은 앱에서 직접 설정하세요. 가져오기 메뉴 자체가 없다면 Google Play에서 업데이트를 확인하세요.": [
+    "If your app can import rules only, create the rule in the browser and set up the schedule in the app. If Import is missing, check Google Play for an update.",
+    "ルールのみ対応する場合はウェブでルールを作り、アプリでスケジュールを設定します。インポートメニューがなければGoogle Playで更新を確認してください。"
+  ],
+  "결과를 규칙 생성기에서 검사하고, 깨알의": [
+    "Validate the result in the rule builder, then use",
+    "ルール作成ツールで結果を検証し、アプリの"
+  ],
+  "에서 검토한 뒤 저장하세요.": [
+    "to review and save it.",
+    "で内容を確認して保存します。"
+  ],
+  "복사용 기술 지침": [
+    "Technical instructions to copy",
+    "コピー用の技術指示"
+  ],
+  "깨알에서 가져오기 미리보기를 확인하세요. 고급 묶음의 새 항목은 꺼진 상태로 저장됩니다.": [
+    "Check the import preview in KAEALert. New items in an advanced bundle are saved disabled.",
+    "アプリのインポートプレビューを確認してください。高度なバンドルの新規項目は無効で保存されます。"
+  ],
+  "호환용 묶음입니다. 앱이 형식을 지원하는지 미리보기에서 확인하세요. Free는 규칙 합산 5개·일정 3개이며 반복 일정 추가에는 Pro가 필요합니다.": [
+    "This is a compatibility bundle. Confirm support in the import preview. Free allows five rules and three schedules. Adding recurring schedules requires Pro.",
+    "互換形式です。プレビューで対応を確認してください。Freeはルール5件とスケジュール3件までで、繰り返しの追加にはProが必要です。"
+  ],
+  "가져오기 미리보기에서 일정과 연결을 확인하세요. 앱에서 저장할 때 규칙과 일정 한도를 확인합니다.": [
+    "Review schedules and links in the import preview. KAEALert checks rule and schedule limits when saving.",
+    "プレビューでスケジュールと紐付けを確認してください。保存時にアプリが上限を確認します。"
+  ],
+  "깨알에서 규칙을 가져오기 전에 미리보기를 확인하세요. 앱에서 저장 한도를 확인합니다.": [
+    "Review the rule in KAEALert before importing. The app checks rule limits when saving.",
+    "インポート前にアプリのプレビューでルールを確認してください。保存時にアプリが上限を確認します。"
+  ]
+,
+
+  "사용 설명서": [
+    "User guide",
+    "使い方"
+  ],
+  "규칙 생성기": [
+    "Rule builder",
+    "ルール作成"
+  ],
+  "외부 AI 안내": [
+    "External AI guide",
+    "外部AIガイド"
+  ],
+  "Google Play에서 열기": [
+    "Open in Google Play",
+    "Google Playで開く"
+  ],
+  "비공개 테스트 참여 계정에서 설치할 수 있습니다.": [
+    "Installation requires an enrolled closed-test account.",
+    "クローズドテストの参加アカウントでインストールできます。"
+  ],
+  "중요한 알림을 놓치지 않도록": [
+    "An alarm for the notifications you need",
+    "大事な通知をアラームで"
+  ],
+  "깨알은 선택한 Android 앱의 알림을 감시합니다. 제목·본문이 설정한 조건에 맞으면 알람을 울립니다. 적용 시간을 일정으로 정할 수 있습니다.": [
+    "KAEALert monitors notifications from selected Android apps. It sounds an alarm when the title or body meets your rules. Use schedules to choose when rules apply.",
+    "選択したAndroidアプリの通知を監視し、タイトルや本文がルールに一致するとアラームを鳴らします。スケジュールでルールの適用時間を指定できます。"
+  ],
+  "업무 메신저 알림을 감시하는 경우": [
+    "Example for a work messaging app",
+    "業務用メッセージアプリの例"
+  ],
+  "알림 감시는 이렇게 설정합니다": [
+    "Set up notification monitoring",
+    "通知の監視を設定する"
+  ],
+  "감시 앱 등록": [
+    "Add an app",
+    "監視アプリを登録"
+  ],
+  "알림 접근을 허용하고 감시할 앱을 고릅니다.": [
+    "Grant notification access and pick an app to monitor.",
+    "通知へのアクセスを許可して、監視するアプリを選びます。"
+  ],
+  "조건과 시간 설정": [
+    "Choose conditions and times",
+    "条件と時間を設定"
+  ],
+  "알람을 울릴 조건과 필요한 일정을 정합니다.": [
+    "Set the conditions and any schedule for sounding an alarm.",
+    "アラームを鳴らす条件と、必要なスケジュールを設定します。"
+  ],
+  "감시와 이력 확인": [
+    "Check monitoring and history",
+    "監視と履歴を確認"
+  ],
+  "감시를 켜고 이력에서 알림의 처리 결과를 확인합니다.": [
+    "Turn on monitoring and check processing results in History.",
+    "監視をオンにし、履歴で通知の処理結果を確認します。"
+  ],
+  "이 페이지에서": [
+    "On this page",
+    "このページの内容"
+  ],
+  "입력 내용을 예시 알림으로 시험한 뒤 JSON을 복사할 수 있습니다.": [
+    "Try your settings with a sample notification, then copy the JSON.",
+    "設定をサンプル通知で試し、JSONをコピーできます。"
+  ],
+  "조건을 문장으로 정리하고 싶을 때 아래 지침을 외부 AI에 복사하세요. 실제 메시지 대신 예시 문구를 쓰고, 결과는 규칙 생성기에서 검사한 뒤 깨알에 가져오세요.": [
+    "Copy the instructions below to an external AI when you want to describe a rule in plain language. Use sample text in place of real messages, then check the result in the rule builder before importing it into KAEALert.",
+    "条件を文章で伝えたいときは、下の指示を外部AIにコピーします。実際のメッセージはサンプルに置き換え、ルール作成ツールで結果を確認してからアプリに取り込んでください。"
+  ],
+  "울리는 알람을 어떻게 멈추나요?": [
+    "How do I stop a ringing alarm?",
+    "鳴っているアラームを止めるには？"
+  ],
+  "깨알에 표시된 알람 중지 버튼을 누르세요. Android 알림창에 깨알 알람이 표시되면 그곳의 중지 버튼도 사용할 수 있습니다.": [
+    "Use Stop in KAEALert. If Android shows the KAEALert alarm notification, you can also stop it there.",
+    "アプリのアラーム停止ボタンを押します。Androidの通知欄にアラームが表示されていれば、そこからも停止できます。"
+  ],
+  "백업과 복원은 어디에서 하나요?": [
+    "Where can I back up and restore settings?",
+    "バックアップと復元はどこで行いますか？"
+  ],
+  "설정에서 백업·복원을 엽니다. 복원 전 미리보기에서 포함된 데이터와 교체 범위를 확인하세요. 현재 규칙과 일정이 교체될 수 있습니다. Pro 구매 복원은 별도 메뉴입니다.": [
+    "Open Backup & restore in Settings. Review what the file includes and what will be replaced before confirming. Your current rules and schedules may be replaced. Restoring a Pro purchase is a separate action.",
+    "設定からバックアップと復元を開きます。確定する前に、プレビューでファイルの内容と置き換わるデータを確認してください。現在のルールやスケジュールが置き換わることがあります。Pro購入の復元は別の操作です。"
+  ]
+,
   "필드 이름": ["Field reference","フィールド名"],
   "입력": ["Input","入力"],
   "행 이름": ["Row name","行名"],

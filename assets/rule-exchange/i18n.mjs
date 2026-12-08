@@ -34,7 +34,7 @@ export function translateTree(root) {
       if (!root.matches('textarea')) return;
     }
     if (!originals.has(root)) {
-      const names = ['aria-label', 'placeholder', 'title'];
+      const names = ['aria-label', 'placeholder', 'title', 'alt'];
       if (root.matches('meta[name=description]')) names.push('content');
       originals.set(root, names.filter(name => root.hasAttribute(name)).map(name => [name, root.getAttribute(name)]));
     }

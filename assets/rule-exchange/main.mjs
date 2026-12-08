@@ -134,17 +134,17 @@ function renderJson(text) {
   show('copy-status');
   const result = JSON.parse(text);
   if (result.formatVersion === 4) {
-    show('compatibility-status', 'JSON v4는 Google Play 비공개 테스트 Alpha 0.1.6 (9)에서 가져올 수 있습니다. 새 규칙과 일정은 OFF로 저장됩니다. 필요한 규칙, 일정 및 감시 앱을 확인한 뒤 앱에서 켜세요.');
+    show('compatibility-status', '깨알에서 가져오기 미리보기를 확인하세요. 고급 묶음의 새 항목은 꺼진 상태로 저장됩니다.');
     return;
   }
   if (result.formatVersion === 3) {
-    show('compatibility-status', 'JSON v3 지원 앱이 필요합니다. 대한민국 Google Play 비공개 테스트 Alpha 0.1.5 (8)에서 가져오기를 확인했습니다. Alpha 7 등 이전 버전에서는 앱이 지원하는 v1·v2를 사용하세요. Free는 규칙 합산 5개·일정 3개이며 반복 일정 추가에는 Pro가 필요합니다.');
+    show('compatibility-status', '호환용 묶음입니다. 앱이 형식을 지원하는지 미리보기에서 확인하세요. Free는 규칙 합산 5개·일정 3개이며 반복 일정 추가에는 Pro가 필요합니다.');
     return;
   }
   const schedule = result.schedule;
   const compatibility = schedule
-    ? 'JSON v2 · Google Play 비공개 테스트 깨알 Alpha 0.1.3 (6)에서 지원합니다. 앱에서 저장할 때 규칙과 일정 한도를 확인합니다.'
-    : 'JSON v1 · 깨알 Alpha 0.1.2 (5)부터 규칙 가져오기를 지원합니다. 앱에서 저장 한도를 확인합니다.';
+    ? '가져오기 미리보기에서 일정과 연결을 확인하세요. 앱에서 저장할 때 규칙과 일정 한도를 확인합니다.'
+    : '깨알에서 규칙을 가져오기 전에 미리보기를 확인하세요. 앱에서 저장 한도를 확인합니다.';
   show('compatibility-status', () => t(compatibility) + (schedule?.recurrence ? ' ' + t('반복 일정 추가에는 Pro가 필요합니다.') : ''));
 }
 

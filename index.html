@@ -4,21 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="깨알 알림 규칙과 일정을 만들고 예시 알림으로 규칙을 시험하세요. 앱 설정 도움말과 AI용 규칙 작성 지침을 제공합니다.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'; connect-src 'none'">
   <title>KAEALert(깨알)</title>
   <link rel="stylesheet" href="./assets/rule-exchange/style.css">
   <script type="module" src="./assets/rule-exchange/i18n.mjs"></script>
+  <link rel="stylesheet" href="./assets/redesign.css">
 </head>
 <body>
   <header class="top">
     <div class="shell top-content">
       <a class="wordmark" href="./" aria-current="page">깨알</a>
       <nav class="site-nav" aria-label="주 메뉴">
-        <a href="./rules/">규칙·일정 만들기</a>
-        <a href="./help/">도움말</a>
+        <a href="./rules/">규칙 생성기</a>
+        <a href="./help/">사용 설명서</a>
         <a href="./help/#faq">FAQ</a>
-        <a href="./ai-guide/">AI 지침</a>
-        <a href="./privacy/">개인정보처리방침</a>
+        <a href="./ai-guide/">외부 AI 안내</a>
+        <a href="./privacy/">개인정보</a>
       </nav>
       <label class="language-control">
         <span>언어</span>
@@ -33,23 +34,17 @@
   <main class="shell home">
     <section class="home-hero" aria-labelledby="home-title">
       <div class="home-intro">
-        <h1 id="home-title">KAEALert<span>(깨알)</span></h1>
-        <p>깨알은 선택한 Android 앱의 알림이 설정한 조건과 일치할 때 경보를 울립니다.</p>
+        <img class="product-icon" src="./assets/icon.png" width="58" height="58" alt=""><p class="product-name">KAEALert</p><h1 id="home-title">중요한 알림을 놓치지 않도록</h1>
+        <p>감시할 Android 앱과 알림 조건을 정하세요. 제목이나 본문이 조건에 맞으면 깨알이 알람을 울립니다. 일정으로 규칙이 적용되는 시간을 정할 수 있습니다.</p>
         <div class="home-actions">
           <a class="home-primary" href="./rules/">알림 규칙·일정 만들기</a>
           <a class="home-secondary" href="./help/#start">앱 설정 방법</a>
         </div>
-        <p class="home-note">규칙만 만들면 JSON v1을, 일정을 포함하면 JSON v2를 복사할 수 있습니다. Google Play 비공개 테스트 깨알 Alpha 0.1.3 (6)에서 JSON v2를 가져올 수 있습니다.</p>
+        <p class="home-note"><a href="https://play.google.com/store/apps/details?id=io.femsive.kaealert">Google Play에서 열기</a><br>비공개 테스트 참여 계정에서 설치할 수 있습니다.</p>
       </div>
-      <section class="home-example" aria-labelledby="example-title">
-        <h2 id="example-title">규칙 예시</h2>
-        <dl>
-          <div><dt>알림 본문</dt><dd><samp>서버 OFFLINE</samp></dd></div>
-          <div><dt>조건</dt><dd>본문에 <code>OFFLINE</code> 포함됨</dd></div>
-          <div><dt>일치 시</dt><dd>알람 울리기</dd></div>
-        </dl>
-      </section>
+      <figure class="home-product"><img src="./assets/home-refined-c.png" width="824" height="1744" alt="깨알 홈에서 전체 감시와 앱별 감시 상태, 규칙 및 일정을 확인하는 화면"><figcaption>깨알 홈 · Compose 검토 화면, 예시 데이터</figcaption></figure>
     </section>
+<section class="home-method"><h2>알림 감시는 이렇게 설정합니다</h2><ol><li><strong>감시 앱 등록</strong><p>알림 접근을 허용하고 감시할 앱을 고릅니다.</p></li><li><strong>조건과 시간 설정</strong><p>알람을 울릴 조건과 필요한 일정을 정합니다.</p></li><li><strong>감시와 이력 확인</strong><p>감시를 켜고 이력에서 알림의 처리 결과를 확인합니다.</p></li></ol></section>
     <div class="home-reference">
       <section aria-labelledby="home-ai">
         <h2 id="home-ai"><a href="./ai-guide/">AI 규칙·일정 작성 지침</a></h2>

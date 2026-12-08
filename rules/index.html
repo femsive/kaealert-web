@@ -8,17 +8,18 @@
   <link rel="stylesheet" href="../assets/rule-exchange/style.css">
   <script type="module" src="../assets/rule-exchange/main.mjs"></script>
   <script type="module" src="../assets/rule-exchange/i18n.mjs"></script>
+  <link rel="stylesheet" href="../assets/redesign.css">
 </head>
 <body>
   <header class="top">
     <div class="shell top-content">
       <a class="wordmark" href="../">깨알</a>
       <nav class="site-nav" aria-label="주 메뉴">
-        <a href="../rules/" aria-current="page">규칙·일정 만들기</a>
-        <a href="../help/">도움말</a>
+        <a href="../rules/" aria-current="page">규칙 생성기</a>
+        <a href="../help/">사용 설명서</a>
         <a href="../help/#faq">FAQ</a>
-        <a href="../ai-guide/">AI 지침</a>
-        <a href="../privacy/">개인정보처리방침</a>
+        <a href="../ai-guide/">외부 AI 안내</a>
+        <a href="../privacy/">개인정보</a>
       </nav>
       <label class="language-control">
         <span>언어</span>
@@ -33,7 +34,8 @@
   <main class="shell">
     <div class="intro">
       <h1>알림 규칙·일정 만들기</h1>
-      <p class="hint">규칙만 만들면 JSON v1입니다. 일정만 또는 규칙과 일정을 함께 만들면 JSON v2가 생성됩니다. JSON v2는 Google Play 비공개 테스트 깨알 Alpha 0.1.3 (6)에서 지원합니다. <a href="../help/#web">사용 방법과 버전 확인</a></p>
+      <p class="tool-purpose">입력 내용을 예시 알림으로 시험한 뒤 JSON을 복사할 수 있습니다.</p>
+      <p class="hint">규칙만 만들거나, 일정을 추가해 규칙이 적용되는 시간을 정하세요. <a href="../help/#web">사용 방법과 호환성</a></p>
     </div>
     <noscript>이 도구를 사용하려면 JavaScript가 필요합니다.</noscript>
     <div class="layout">
@@ -173,12 +175,12 @@
           </div>
         </section>
         <section id="mixed-controls" class="section-divider" hidden>
-          <p class="hint">고급 묶음은 기본으로 JSON v4를 생성합니다. v4를 끄면 호환용 범용 v3 묶음을 만들 수 있습니다. 이전 앱에서는 설치한 버전이 지원하는 형식을 사용하세요.</p>
+          <p class="hint">일반 규칙과 고급 규칙을 묶을 수 있습니다. 이전 앱의 가져오기와 호환이 필요하면 고급 옵션에서 형식을 선택하세요.</p>
           <button id="mixed-add" type="button" class="secondary">입력한 항목을 묶음에 추가</button>
           <details id="advanced-v4">
             <summary>고급 행 추출</summary>
             <label><input type="checkbox" id="use-v4" checked> JSON v4 사용 (권장)</label>
-            <p>JSON v4는 Google Play 비공개 테스트 Alpha 0.1.6 (9)에서 가져올 수 있습니다. 새 규칙과 일정은 OFF로 저장됩니다. 필요한 규칙, 일정 및 감시 앱을 확인한 뒤 앱에서 켜세요.</p>
+            <p>이 옵션을 끄면 이전 호환용 v3 묶음을 만듭니다. 가져온 고급 묶음의 새 규칙과 일정은 꺼진 상태로 저장됩니다.</p>
             <label for="v4-ref">필드 이름</label><input id="v4-ref" value="device">
             <label for="v4-input">입력</label><select id="v4-input"><option>BODY</option><option>TITLE</option></select>
             <label for="v4-label">행 이름</label><input id="v4-label" value="Device">
@@ -233,8 +235,8 @@
           <p id="compatibility-status" class="status" role="status"></p>
           <div id="copy-status" class="status" role="status"></div>
           <details>
-            <summary>JSON 붙여넣어 검사 · 기존 v1 규칙 불러오기</summary>
-            <label for="json-input">규칙 JSON v1</label>
+            <summary>JSON 검사 및 기존 단일 규칙 불러오기</summary>
+            <label for="json-input">JSON 붙여넣기</label>
             <textarea id="json-input" class="code" rows="4" spellcheck="false"></textarea>
           <button id="validate-document" type="button" class="secondary">JSON 검사</button>
             <button id="load" type="button" class="secondary">검사하고 불러오기</button>
