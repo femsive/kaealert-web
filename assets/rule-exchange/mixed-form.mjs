@@ -8,7 +8,7 @@ const ko = {
   integer: '범위 안의 정수를 입력하세요.',
   remove: '제거',
   loaded: '형식을 확인했습니다. 앱이 중복, 등록 앱과 저장 한도를 다시 확인합니다.',
-  types: { schedules: '일정', rules: '일반 규칙', FIRST_OCCURRENCES: '최초 몇 건 무시', RECEPTION_WAIT: '같은 대상 재알람 대기' },
+  types: { schedules: '일정', rules: '일반 규칙', FIRST_OCCURRENCES: 'A · 처음 몇 사건은 알람 없음', RECEPTION_WAIT: 'B · 같은 대상의 알람 대기' },
 };
 
 export function bindMixed({ readRule, readSchedule, renderJson, show, showError, invalidate }) {

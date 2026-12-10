@@ -11,6 +11,7 @@
   <script type="module" src="../assets/rule-exchange/main.mjs"></script>
   <script type="module" src="../assets/rule-exchange/i18n.mjs"></script>
   <link rel="stylesheet" href="../assets/redesign.css">
+  <script type="module" src="../assets/rule-guide/links.mjs"></script>
 </head>
 <body>
   <header class="top">
@@ -38,6 +39,7 @@
       <h1>알림 규칙·일정 만들기</h1>
       <p class="tool-purpose">입력 내용을 예시 알림으로 시험한 뒤 JSON을 복사할 수 있습니다.</p>
       <p class="hint">규칙만 만들거나, 일정을 추가해 규칙이 적용되는 시간을 정하세요. <a href="../help/#web">사용 방법과 호환성</a></p>
+      <p class="hint"><a href="../rule-guide/" data-rule-guide-link>규칙 사용 가이드</a></p>
     </div>
     <noscript>이 도구를 사용하려면 JavaScript가 필요합니다.</noscript>
     <div class="layout">
@@ -71,16 +73,16 @@
             <label for="mixed-kind">규칙 종류</label>
             <select id="mixed-kind">
               <option value="ordinary">일반 규칙</option>
-              <option value="FIRST_OCCURRENCES">일정에서 최초 몇 건 무시</option>
-              <option value="RECEPTION_WAIT">같은 대상의 재알람 대기</option>
+              <option value="FIRST_OCCURRENCES">A · 처음 몇 사건은 알람 없음</option>
+              <option value="RECEPTION_WAIT">B · 같은 대상의 알람 대기</option>
             </select>
             <label id="mixed-flow-field">일치 후 <select id="mixed-flow"><option value="CONTINUE">계속 평가</option><option value="STOP">평가 중단</option></select></label>
             <label for="mixed-schedule">연결할 묶음 일정</label>
             <select id="mixed-schedule"><option value="">일정 없음</option></select>
             <div id="mixed-stateful" hidden>
-              <p class="hint">대상 범위에서 앱별 규칙을 선택하세요. 이 단계를 통과하면 일반 규칙이 울림을 결정합니다.</p>
+              <p class="hint">대상 범위에서 앱별 규칙을 선택하세요. 고급 규칙에서 알람을 막지 않았다면 일반 규칙과 앱의 기본 동작 등이 울릴지 결정합니다.</p>
               <div id="mixed-first" hidden>
-                <label>무시할 고유 사건 수 (0~100) <input id="mixed-count" inputmode="numeric" value="2"></label>
+                <label>알람을 울리지 않을 서로 다른 사건 수 (0~100) <input id="mixed-count" inputmode="numeric" value="2"></label>
                 <p class="hint">일정이 필요합니다. 아래 일정 만들기를 함께 선택하면 새 일정에 연결합니다.</p>
                 <fieldset id="mixed-event" data-key>
                   <legend>고유 사건 키</legend>
@@ -195,8 +197,8 @@
             <label for="v4-conditions">이 항목의 조건 목록 (비우면 위 조건 사용)</label>
             <p>TEXT_PATTERN은 한 필드 안에서 ASCII 대소문자를 구분하지 않습니다. |는 대안, &amp;는 같은 필드의 필수 조건, ~는 공백 0개 이상, *와 **는 한 줄과 여러 줄, #·#+·#3은 각각 숫자 1개·1개 이상·1~3개입니다. 특수문자는 역슬래시로 이스케이프합니다. NOT_TEXT_PATTERN은 값이 있을 때만 불일치를 검사합니다.</p>
             <textarea id="v4-conditions" rows="2" spellcheck="false" placeholder='[{"fieldRef":"device","op":"EQUALS","value":"Q-7"}]'></textarea>
-            <label for="v4-phase">일반 규칙 평가 시점</label>
-            <select id="v4-phase"><option value="ORDINARY">상태 처리 후</option><option value="PRE_STATE">상태 처리 전</option></select>
+            <label for="v4-phase">일반 규칙 적용 시점</label>
+            <select id="v4-phase"><option value="ORDINARY">횟수·대기 확인 뒤</option><option value="PRE_STATE">횟수·대기 확인 앞</option></select>
             <label for="v4-key">고유 사건 또는 대상 필드 이름</label><input id="v4-key" value="device">
             <label for="v4-group">집계 그룹 필드 이름 (선택)</label><input id="v4-group">
           </details>
@@ -210,7 +212,7 @@
       <div class="stack">
         <section id="trial-editor" class="card" aria-labelledby="trial-heading">
           <h2 id="trial-heading">예시 알림 시험</h2>
-          <p class="hint">합성 예시를 입력하세요. 웹에서 입력한 문자열만 비교합니다. 실제 Android 알림 수신과 경보는 별도입니다.</p>
+          <p class="hint">예시 알림을 입력하면 웹에서 조건에 맞는지 확인할 수 있습니다. 실제 Android 알림 수신이나 알람 재생은 이 화면에서 시험하지 않습니다.</p>
           <form id="trial-form" novalidate>
             <div id="sample-package-field" hidden>
               <label for="sample-package">시험 패키지</label>

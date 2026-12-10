@@ -8,9 +8,9 @@ export const pageStrings = {
     "KAEALert Home · Compose preview with sample data",
     "KAEALert ホーム · サンプルデータを使った Compose 検証画面"
   ],
-  "감시할 Android 앱과 알림 조건을 정하세요. 제목이나 본문이 조건에 맞으면 깨알이 알람을 울립니다. 일정으로 규칙이 적용되는 시간을 정할 수 있습니다.": [
-    "Choose which Android apps to monitor and what to look for. KAEALert sounds an alarm when the title or body meets your conditions. Schedules define when rules apply.",
-    "監視するAndroidアプリと通知の条件を選びます。タイトルや本文が条件に一致するとアラームが鳴ります。スケジュールでルールの適用時間を設定できます。"
+  "감시할 Android 앱을 고르고 어떤 알림에 알람을 울릴지 정하세요. 제목이나 본문에 조건을 걸고, 일정으로 규칙을 적용할 시간을 정할 수 있습니다.": [
+    "Choose which Android apps to monitor and which notifications should sound an alarm. Set conditions on the title or message, and use schedules to choose when rules apply.",
+    "監視するAndroidアプリと、どの通知でアラームを鳴らすかを設定します。タイトルや本文に条件を指定でき、スケジュールでルールを使う時間を選べます。"
   ],
   ">개인정보</a>\n      </nav>": [
     "Privacy",
@@ -72,9 +72,9 @@ export const pageStrings = {
     "Import only rule JSON supported by KAEALert. Legacy work-specific keys and conditions are unsupported. Open a backup in Restore. Unsupported files are rejected before data is replaced.",
     "対応するルールJSONのみインポートできます。旧業務専用キーや条件には対応していません。バックアップは復元メニューで開き、非対応ファイルはデータ置換前に拒否されます。"
   ],
-  "고급 묶음에서 일반·제외 규칙, 최초 몇 건 무시, 대상별 재알람 대기와 일정을 조합할 수 있습니다. 새 항목은 꺼진 상태로 추가됩니다. 감시할 앱을 등록하고 필요한 규칙·일정과 감시를 켜세요.": [
-    "An advanced bundle can include general and exclusion rules, initial-event suppression, per-target waiting and schedules. New items are imported disabled. Add the app to monitor, then turn on the rules, schedules and monitoring you need.",
-    "高度なバンドルでは一般・除外ルール、最初の数件の抑制、対象別の待機とスケジュールを組み合わせられます。新しい項目は無効で追加されます。監視アプリを登録し、必要な設定と監視を有効にしてください。"
+  "고급 묶음에는 일반 규칙, 알람을 울리지 않을 제외 규칙, 처음 몇 사건에 알람을 울리지 않는 규칙, 같은 대상의 알람 대기 규칙과 일정을 함께 넣을 수 있습니다. 새 항목은 꺼진 채 추가되므로 감시할 앱을 등록하고 필요한 설정과 감시를 켜세요.": [
+    "An advanced bundle can include general rules, rules that prevent an alarm, rules that keep the first few events quiet, a wait for repeat alarms from the same target, and schedules. New items are added off. Register the app to monitor, then enable the settings and monitoring you need.",
+    "高度なまとめには、一般ルール、アラームを鳴らさない除外ルール、最初の数件で鳴らさないルール、同じ対象の再通知で鳴らすまで待つルール、スケジュールを組み合わせられます。新しい項目はオフで追加されます。監視するアプリを登録し、必要な設定と監視をオンにしてください。"
   ],
   "이미 저장한 일정에 규칙을 연결하려면?": [
     "How do I link a saved schedule to a rule?",
@@ -232,9 +232,18 @@ export const pageStrings = {
   "추출할 필드 목록": ["Fields to extract", "抽出フィールド一覧"],
   "TEXT_PATTERN은 한 필드 안에서 ASCII 대소문자를 구분하지 않습니다. |는 대안, &는 같은 필드의 필수 조건, ~는 공백 0개 이상, *와 **는 한 줄과 여러 줄, #·#+·#3은 각각 숫자 1개·1개 이상·1~3개입니다. 특수문자는 역슬래시로 이스케이프합니다. NOT_TEXT_PATTERN은 값이 있을 때만 불일치를 검사합니다.": ["TEXT_PATTERN searches one field ignoring ASCII case. Use | for alternatives, & for requirements in that field, ~ for optional whitespace, * within a line, ** across lines, and #, #+, #3 for one, one or more, or one to three digits. Escape special characters with a backslash. NOT_TEXT_PATTERN requires a present, nonmatching field.", "TEXT_PATTERN は同一フィールド内を ASCII 大文字小文字を区別せず検索します。| は選択、& は同一フィールド内の必須条件、~ は空白0個以上、* は1行、** は複数行、#・#+・#3 は数字1個・1個以上・1～3個です。特殊文字はバックスラッシュでエスケープします。NOT_TEXT_PATTERN は値が存在し一致しない場合のみ有効です。"],
   "이 항목의 조건 목록 (비우면 위 조건 사용)": ["Conditions for this item (leave blank to use the form above)", "この項目の条件（空欄なら上の条件を使用）"],
-  "일반 규칙 평가 시점": ["When to evaluate this rule", "一般ルールの評価時点"],
-  "상태 처리 후": ["After state tracking", "状態更新後"],
-  "상태 처리 전": ["Before state tracking", "状態更新前"],
+  "일반 규칙 적용 시점": [
+    "When this general rule applies",
+    "一般ルールの適用順"
+  ],
+  "횟수·대기 확인 뒤": [
+    "After checking counts and waits",
+    "件数と待機の確認後"
+  ],
+  "횟수·대기 확인 앞": [
+    "Before checking counts and waits",
+    "件数と待機の確認前"
+  ],
   "고유 사건 또는 대상 필드 이름": ["Event or target field reference", "イベントまたは対象のフィールド名"],
   "집계 그룹 필드 이름 (선택)": ["Optional group field reference", "集計グループのフィールド名（任意）"],
   "추출 필드를 확인하세요.": ["Check the extraction fields.", "抽出フィールドを確認してください。"],
@@ -415,13 +424,13 @@ export const pageStrings = {
     "General rules",
     "一般ルール"
   ],
-  "일정에서 최초 몇 건 무시": [
-    "Ignore the first events in a schedule",
-    "スケジュール内の最初の数件を無視する"
+  "A · 처음 몇 사건은 알람 없음": [
+    "A · No alarm for the first few events",
+    "A · 最初の数件では鳴らさない"
   ],
-  "같은 대상의 재알람 대기": [
-    "Wait before alerting again for the same target",
-    "同じ対象の再アラームを待機する"
+  "B · 같은 대상의 알람 대기": [
+    "B · Wait between alarms for the same target",
+    "B · 同じ対象で鳴らすまで待つ"
   ],
   "일치 후": [
     "After a match",
@@ -443,13 +452,13 @@ export const pageStrings = {
     "No schedule",
     "スケジュールなし"
   ],
-  "대상 범위에서 앱별 규칙을 선택하세요. 이 단계를 통과하면 일반 규칙이 울림을 결정합니다.": [
-    "Select an app-specific scope. If this step allows the notification through, general rules decide whether to sound an alarm.",
-    "適用範囲でアプリ別ルールを選択してください。この段階を通過した通知は、一般ルールがアラームを鳴らすか判断します。"
+  "대상 범위에서 앱별 규칙을 선택하세요. 고급 규칙에서 알람을 막지 않았다면 일반 규칙과 앱의 기본 동작 등이 울릴지 결정합니다.": [
+    "Select an app-specific scope. If the advanced rules do not prevent an alarm, general rules and the app’s default action help decide whether it sounds.",
+    "適用範囲でアプリ別ルールを選びます。高度なルールでアラームを鳴らさないことが決まらなければ、一般ルールやアプリの既定の動作などで鳴るかどうかが決まります。"
   ],
-  "무시할 고유 사건 수 (0~100)": [
-    "Unique events to ignore (0–100)",
-    "無視する一意なイベント数（0～100）"
+  "알람을 울리지 않을 서로 다른 사건 수 (0~100)": [
+    "Distinct events without an alarm (0–100)",
+    "アラームを鳴らさない異なるイベント数（0～100）"
   ],
   "일정이 필요합니다. 아래 일정 만들기를 함께 선택하면 새 일정에 연결합니다.": [
     "A schedule is required. Select Create a schedule below to link a new one.",
@@ -644,9 +653,9 @@ export const pageStrings = {
     "Test with a sample notification",
     "サンプル通知でテスト"
   ],
-  "합성 예시를 입력하세요. 웹에서 입력한 문자열만 비교합니다. 실제 Android 알림 수신과 경보는 별도입니다.": [
-    "Use made-up text. This test compares the strings you enter here. Check actual Android notification delivery and alarms in the app.",
-    "架空の例を入力してください。このテストでは入力した文字列を比較します。実際のAndroid通知の受信やアラームはアプリで確認してください。"
+  "예시 알림을 입력하면 웹에서 조건에 맞는지 확인할 수 있습니다. 실제 Android 알림 수신이나 알람 재생은 이 화면에서 시험하지 않습니다.": [
+    "Enter a sample notification to check whether the conditions match. This tool does not test Android notification delivery or alarm playback.",
+    "架空の通知を入力すると条件に合うかを確認できます。この画面ではAndroidの通知受信やアラーム再生は試しません。"
   ],
   "시험 패키지": [
     "Sample package",
@@ -781,9 +790,9 @@ export const pageStrings = {
     "高度なまとめのプレビュー"
   ],
   "깨알은 지정한 조건으로 알림을 평가합니다. 고급 묶음에서 일반·제외 규칙, 최초 몇 건 무시, 대상별 재알람 대기와 일정을 조합하세요. JSON v4를 비공개 테스트 Alpha 0.1.6 (9)로 가져오면 새 항목은 OFF입니다. 대상 앱을 감시 목록에 등록하고 필요한 규칙·일정과 감시를 켜세요.": ["KAEALert evaluates notifications using your conditions. Combine ordinary and exclusion rules, first-event suppression, per-target waits and schedules in an advanced bundle. In closed-test Alpha 0.1.6 (9), new v4 items are imported disabled. Register the target app and enable the rules, schedules and monitoring you need.", "KAEALert は指定条件で通知を評価します。高度なまとめで通常・除外ルール、最初の数件の抑制、対象別の待機、スケジュールを組み合わせます。クローズドテスト Alpha 0.1.6 (9) の v4 インポートは無効で保存されます。対象アプリを登録し、必要なルール・スケジュール・監視を有効にしてください。"],
-  "붙여넣은 JSON은 브라우저 안에서 검사합니다. 등록 앱, 남은 한도, Pro와 기존 규칙 중복 여부는 앱에서 확인합니다. 일부 앱이 기존 호환 방식으로 처리되는 동안에는 상태형 규칙을 켜지 못할 수 있습니다.": [
-    "The browser validates pasted JSON locally. The app checks registered apps, available slots, Pro access, and duplicates. Stateful rules may be unavailable for apps that still use the legacy compatibility path.",
-    "貼り付けたJSONはブラウザ内で検証します。登録済みアプリ、残りの枠、Proの利用権限、既存ルールとの重複はアプリで確認します。従来の互換処理を使うアプリでは、状態を持つルールを有効にできない場合があります。"
+  "붙여넣은 JSON은 브라우저에서 검사합니다. 앱 등록, 남은 한도, Pro와 기존 규칙 중복 여부는 깨알 앱에서 확인합니다. 이전 호환 방식을 사용하는 일부 앱은 고급 규칙을 켤 수 없을 수 있습니다.": [
+    "The browser checks the pasted JSON. KAEALert checks app registration, remaining slots, Pro access and duplicates. Advanced rules may be unavailable for some apps that still use the older compatibility mode.",
+    "貼り付けたJSONはブラウザーで確認します。対象アプリの登録、残りの枠、Pro、既存ルールとの重複はKAEALertで確認します。以前の互換方式を使う一部のアプリでは、高度なルールをオンにできない場合があります。"
   ],
   "깨알 도움말": [
     "KAEALert help",
@@ -817,17 +826,17 @@ export const pageStrings = {
     "Give your rule a name, scope, conditions, and action. Check whether it is enabled. Turn on global monitoring when ready.",
     "新しいルールに名前、適用範囲、条件、動作を設定し、有効か確認します。準備ができたら全体監視をオンにします。"
   ],
-  "원래 앱의 알림음은 그 앱과 Android가 관리합니다. 깨알 경보는 알림을 받은 뒤 규칙과 일정 등의 판정을 거쳐 따로 울립니다.": [
-    "The source app and Android control its own notification sounds. KAEALert evaluates matching rules and schedules after receiving the notification and plays a separate alarm.",
-    "元の通知音は通知元アプリとAndroidが管理します。KAEALertは通知受信後にルールとスケジュールを評価し、別にアラームを鳴らします。"
+  "원래 앱의 알림음은 그 앱과 Android에서 정합니다. 깨알 알람은 별개이며, 알림을 받은 뒤 규칙과 일정 등을 확인해 울릴지 결정합니다.": [
+    "The original notification sound is set by that app and Android. KAEALert’s alarm is separate. It checks rules, schedules and other settings after receiving the notification.",
+    "元の通知音は、通知を出したアプリとAndroidの設定で決まります。KAEALertのアラームは別で、通知を受け取ってからルールやスケジュールなどを確認して鳴らすかを決めます。"
   ],
-  "깨알의 규칙 화면에서 ‘일반 규칙’ 탭을 열고 ‘간편 추가’로 안내에 따라 만들거나 ‘직접 추가’로 조건을 편집하세요. 처음 몇 건의 서로 다른 사건을 무시하거나 같은 대상의 후속 알림을 기다리려면 ‘고급 규칙’ 탭에서 ‘고급 규칙 추가’를 선택하세요.": [
-    "In KAEALert, open “General rules” and choose “Quick add” for guidance or “Add manually” to edit conditions. To skip the first few distinct events or wait for a follow-up for the same target, open “Advanced rules” and choose “Add advanced rule”.",
-    "KAEALertの「一般ルール」タブで、案内に沿って作るなら「かんたん追加」、条件を直接編集するなら「手動で追加」を選びます。最初の数件の異なるイベントを抑制したり、同じ対象の次の通知を待ったりするには、「高度なルール」タブで「高度なルールを追加」を選びます。"
+  "깨알의 규칙 화면에서 ‘일반 규칙’ 탭을 열고 ‘간편 추가’로 안내에 따라 만들거나 ‘직접 추가’로 조건을 편집하세요. 처음 몇 개의 서로 다른 사건에 알람을 울리지 않거나 같은 대상의 반복 알림에서 다시 울리기까지 기다리려면 ‘고급 규칙’ 탭에서 ‘고급 규칙 추가’를 선택하세요.": [
+    "Open the General rules tab. Choose Quick add for guided setup or Add manually to edit conditions. To keep the alarm quiet for the first few distinct events or wait before sounding it again for the same target, open Advanced rules and choose Add advanced rule.",
+    "「一般ルール」タブを開き、案内に沿って作るなら「かんたん追加」、条件を直接編集するなら「手動で追加」を選びます。最初の数件の異なるイベントでアラームを鳴らさないようにしたり、同じ対象の繰り返し通知ですぐに鳴らないようにしたりするには、「高度なルール」タブで「高度なルールを追加」を選びます。"
   ],
-  "처음 몇 건의 서로 다른 사건을 무시하거나 같은 대상의 후속 알림을 기다리는 규칙은 깨알의 ‘고급 규칙’에서 확인할 수 있습니다.": [
-    "In KAEALert, “Advanced rules” contains rules that skip the first few distinct events or wait for a follow-up for the same target.",
-    "最初の数件の異なるイベントを抑制するルールや、同じ対象の次の通知を待つルールは、KAEALertの「高度なルール」で確認できます。"
+  "처음 몇 개의 서로 다른 사건에서 알람을 울리지 않거나, 같은 대상의 반복 알림에서 다시 울리기까지 기다리려면 깨알의 ‘고급 규칙’을 확인하세요.": [
+    "See Advanced rules in KAEALert to keep the alarm quiet for the first few distinct events or wait before it sounds again for the same target.",
+    "最初の数件の異なるイベントでアラームを鳴らさないようにしたり、同じ対象の繰り返し通知ですぐに鳴らないようにしたりするには、KAEALertの「高度なルール」を確認してください。"
   ],
   "규칙 작성하기": [
     "Write rules",
@@ -885,9 +894,9 @@ export const pageStrings = {
     "checks each string separately. A match cannot span the end of the title and the start of the body.",
     "はタイトルと本文を別々に比較します。タイトルの末尾と本文の先頭をつないで検索することはありません。"
   ],
-  "여러 규칙이 일치하면 앱의 평가 순서와 계속·중단 설정이 적용됩니다. 계속 평가하는 규칙의 결과는 뒤의 일치가 바꿀 수 있습니다. 연결한 일정이 꺼져 있거나 활성 구간 밖이면 그 규칙은 건너뜁니다.": [
-    "When several rules match, the app uses their order and continue or stop settings. A later match may override a result if evaluation continues. A rule is skipped when its linked schedule is disabled or outside an active window.",
-    "複数のルールが一致すると、アプリの評価順序と続行・終了の設定が適用されます。評価を続ける場合、後続の一致で結果が変わることがあります。関連付けたスケジュールが無効、または有効時間外ならそのルールをスキップします。"
+  "여러 규칙이 맞으면 앱에 설정된 순서대로 확인합니다. ‘계속 평가’라면 뒤에 맞는 규칙이 결과를 바꿀 수 있고, ‘평가 중단’이라면 그 규칙의 결과로 결정합니다. 연결한 일정이 꺼져 있거나 알림을 받은 시각이 일정 밖이면 그 규칙은 적용하지 않습니다.": [
+    "When several rules match, the app checks them in the configured order. With Continue evaluating, a later match can change the result. With Stop evaluating, the matching rule decides. A rule is skipped if its linked schedule is off or the notification arrives outside that schedule.",
+    "複数のルールに一致する場合は、アプリで設定した順に確認します。「後続のルールも確認する」なら、後で一致するルールで結果が変わることがあります。「ルール確認を終了する」なら、一致したルールで決まります。関連付けたスケジュールがオフ、または通知を受け取った時刻が予定外なら、そのルールは適用しません。"
   ],
   "웹에서 규칙과 일정 만들기": [
     "Create rules and schedules on the web",
@@ -1022,17 +1031,17 @@ export const pageStrings = {
     "Why did a matching rule fail to sound an alarm?",
     "ルールに一致してもアラームが鳴らない場合は？"
   ],
-  "먼저 원래 앱 알림이 Android에 도착했는지 확인하세요. 깨알의 알림 접근, 전체 감시와 앱별 스위치, 규칙 활성 상태와 동작, 다른 규칙의 판정 순서, 일정, 알람 출력과 음량을 차례로 확인하세요. 깨알 이력에서 최종 판정과 알람 상태를 볼 수 있습니다.": [
-    "Check whether the notification reached Android first. Then check notification access, global and per-app monitoring, the rule's switch and action, rule order, the schedule, alarm output and volume. KAEALert history shows the final decision and alarm status.",
-    "まず通知元アプリの通知がAndroidに届いたか確認します。次に通知へのアクセス、全体とアプリ別の監視、ルールの有効状態と動作、評価順序、スケジュール、アラーム出力と音量を確認します。最終判定とアラーム状態はKAEALertの履歴で確認できます。"
+  "먼저 원래 앱의 알림이 Android에 도착했는지 확인하세요. 깨알의 알림 접근과 전체·앱별 감시가 켜져 있는지, 규칙이나 일정이 활성 상태인지 확인하세요. 다른 규칙이나 앱의 기본 동작이 결과를 바꿀 수 있습니다. 깨알 이력에서 알람이 울리도록 결정됐는지와 재생 상태를 확인하고, 알람 출력과 음량도 살펴보세요.": [
+    "First check that Android received the original app’s notification. Check that KAEALert has notification access, monitoring is on for both the app and KAEALert, and the rule and schedule are active. Other rules or the app’s default action can change the result. In KAEALert History, check the alarm decision and playback status, and review the alarm output and volume.",
+    "まず、元のアプリの通知がAndroidに届いたことを確認してください。KAEALertの通知アクセス、全体とアプリ別の監視、ルールやスケジュールがオンか確認します。ほかのルールやアプリの既定の動作で結果が変わることがあります。KAEALertの履歴でアラームを鳴らす判定と再生状況を確認し、出力先と音量も確認してください。"
   ],
   "일정이 있으면 언제 알람이 동작하나요?": [
     "When does a scheduled rule run?",
     "スケジュール付きのルールはいつ動作しますか？"
   ],
-  "규칙에 연결한 일정의 활성 구간 안에서 그 규칙을 평가합니다. 감시와 권한, 규칙 동작 같은 나머지 조건도 충족해야 합니다.": [
-    "The rule runs during an active window of its linked schedule. Monitoring, permissions and the rule's action still apply.",
-    "関連付けたスケジュールの有効時間帯にルールを評価します。監視、権限、ルールの動作などの条件も満たす必要があります。"
+  "연결한 일정이 켜져 있으면, 지정한 시간에 받은 알림에만 그 규칙을 적용합니다. 알람이 울리려면 감시와 권한이 필요하며 규칙의 동작과 다른 규칙에도 영향을 받습니다.": [
+    "With the linked schedule on, the rule applies only to notifications received during its active times. Monitoring and permissions are also needed, and the rule action and other rules affect whether an alarm sounds.",
+    "関連付けたスケジュールがオンなら、指定した時間に受け取った通知にだけルールを適用します。アラームには監視と権限が必要で、ルールの動作やほかのルールによっても結果が変わります。"
   ],
   "일반 알림 게시 권한과 알림 접근 권한은 무엇이 다른가요?": [
     "How do notification posting and notification access differ?",
@@ -1118,9 +1127,9 @@ export const pageStrings = {
     "What about image notifications or notifications without a body?",
     "画像通知や本文がない通知はどうなりますか？"
   ],
-  "깨알이 평가하는 제목과 본문은 앱이 Android 알림에 넣은 값에 따라 달라집니다. 이미지의 글자를 읽는 기능으로 볼 수 없습니다. 본문이 누락된 경우 본문 포함 조건은 일치하지 않습니다. 제목이 제공되면 제목 조건으로 시험해 보세요.": [
-    "KAEALert uses the title and body that the source app puts in the Android notification. It cannot read text inside an image. A body-contains condition cannot match a missing body. If the title is present, try a title condition.",
-    "KAEALertは通知元アプリがAndroid通知に設定したタイトルと本文を使います。画像内の文字は読み取りません。本文がなければ本文の「含む」条件には一致しません。タイトルが提供される場合はタイトル条件を試してください。"
+  "깨알은 원래 앱이 Android 알림에 넣은 제목과 본문을 사용합니다. 이미지 속 글자는 읽지 않습니다. 본문이 없다면 본문 포함 조건은 일치하지 않습니다. 제목이 있다면 제목으로 조건을 시험해 보세요.": [
+    "KAEALert uses the title and message that the original app puts in its Android notification. It does not read text inside images. When there is no message, a Contains condition on the message does not match. If there is a title, try a title condition.",
+    "KAEALertは元のアプリがAndroid通知に入れたタイトルと本文を使います。画像内の文字は読み取りません。本文がない通知は、本文の「含む」条件に一致しません。タイトルがあれば、タイトルを使って条件を試してください。"
   ],
   "제조사별 배터리 제한이 영향을 줄 수 있나요?": [
     "Can device battery restrictions affect delivery?",
@@ -1195,13 +1204,13 @@ export const pageStrings = {
     "Sound an alarm if a title or body from any monitored app contains “🚨 장애”.",
     "すべての監視対象アプリでタイトルまたは本文に「🚨 장애」があれば鳴らしてください。"
   ],
-  "공통 차단 규칙": [
-    "Common suppression rule",
-    "共通の除外ルール"
+  "모든 감시 앱의 알람 예외": [
+    "No-alarm exception across monitored apps",
+    "監視アプリ共通のアラーム除外"
   ],
-  "모든 감시 앱에서 본문에 ‘정기 점검’이 있으면 무시해 줘.": [
-    "Ignore a notification from any monitored app if its body contains “정기 점검”.",
-    "すべての監視対象アプリで本文に「정기 점검」があれば無視してください。"
+  "모든 감시 앱에서 본문에 ‘정기 점검’이 있으면 깨알 알람을 울리지 않게 해 줘.": [
+    "Do not sound a KAEALert alarm when a notification from any monitored app contains “정기 점검” in its message.",
+    "すべての監視対象アプリで、本文に「정기 점검」が含まれる場合はKAEALertのアラームを鳴らさないでください。"
   ],
   "앱별 정규식": [
     "App-specific regular expression",
@@ -1251,17 +1260,17 @@ export const pageStrings = {
     "“Add a schedule so it only sounds on Mondays.”",
     "「毎週月曜日だけ鳴るスケジュールを入れてください。」"
   ],
-  "v2에서 매주 선택 요일 일정을 연결할 수 있습니다. 월요일 시작·종료 시각과 적용 기간, 시간대를 확인합니다.": [
-    "v2 can link a weekly schedule. Ask for Monday's start and end times, date range and time zone.",
-    "v2では指定曜日に毎週繰り返すスケジュールを関連付けられます。月曜日の開始・終了時刻、適用期間、タイムゾーンを確認します。"
+  "일정 가져오기를 지원하는 앱에서는 매주 선택 요일 일정을 연결할 수 있습니다. 월요일 시작·종료 시각과 적용 기간, 시간대를 확인합니다.": [
+    "If your app supports importing schedules, you can link a schedule that repeats on selected weekdays. Confirm Monday’s start and end times, date range and time zone.",
+    "スケジュールの取り込みに対応しているアプリでは、毎週の指定曜日に繰り返すスケジュールを関連付けられます。月曜日の開始・終了時刻、適用期間、タイムゾーンを確認します。"
   ],
   "“이 두 규칙을 JSON 한 개로 묶어 줘.”": [
     "“Put these two rules in one JSON document.”",
     "「この2つのルールを1つのJSONにまとめてください。」"
   ],
-  "Play Alpha 7에서는 각각 따로 작성합니다. 앱이 v3를 지원한다고 확인하면 하나의 묶음으로 작성할 수 있습니다.": [
-    "Create them separately for Play Alpha 7. Combine them if the installed app supports v3.",
-    "Play Alpha 7では別々に作成します。インストール済みアプリがv3に対応する場合は1つにまとめられます。"
+  "앱에서 고급 규칙 묶음을 가져올 수 있다면 하나로 만들 수 있습니다. 지원하지 않는 앱에 가져오려면 규칙을 각각 따로 작성하세요.": [
+    "If the app can import advanced rule bundles, you can put both rules in one bundle. If it does not support bundles, create each rule separately.",
+    "アプリが高度なルールのまとめを取り込める場合は、1つにまとめられます。まとめに対応していないアプリでは、ルールを個別に作成してください。"
   ],
   "“사진 안의 글자를 읽고 키워드를 찾아 줘.”": [
     "“Read text in the image and look for a keyword.”",

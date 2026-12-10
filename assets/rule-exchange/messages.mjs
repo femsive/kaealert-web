@@ -355,13 +355,13 @@ export const messages = {
     "Schedule",
     "スケジュール"
   ],
-  "최초 몇 건 무시": [
-    "Ignore the first events",
-    "最初の数件を無視"
+  "A · 처음 몇 사건은 알람 없음": [
+    "A · No alarm for the first few events",
+    "A · 最初の数件では鳴らさない"
   ],
-  "같은 대상 재알람 대기": [
-    "Wait before alerting again for the same target",
-    "同じ対象の再アラーム待機"
+  "B · 같은 대상의 알람 대기": [
+    "B · Wait between alarms for the same target",
+    "B · 同じ対象で鳴らすまで待つ"
   ],
   "YYYY-MM-DD 형식의 날짜를 입력하세요.": [
     "Enter a date as YYYY-MM-DD.",
@@ -511,12 +511,12 @@ export const messages = {
     "Remove {name}",
     "{name}を削除"
   ],
-  "고급 규칙의 평가 순서": [
-    "Advanced rule evaluation",
-    "高度なルールの評価順序"
+  "고급 규칙을 함께 쓰면 알람은 언제 울리나요?": [
+    "When does the alarm sound with advanced rules?",
+    "高度なルールを組み合わせると、アラームはいつ鳴りますか？"
   ],
-  "공통 제외가 최종 판정이면 횟수와 대기는 그대로입니다. 처음 N개의 고유 사건을 무시하는 단계가 먼저 적용됩니다. 다음으로 같은 대상의 대기를 적용하며, 적격 반복 수신은 대기 기준 시각을 갱신합니다. 두 단계를 통과하면 일반 규칙이 알람 여부를 결정합니다.": [
-    "When a common exclusion wins, counts and waits stay unchanged. The first-events step runs before the wait for the same target. A qualifying repeat restarts that wait. If both steps let a notification through, general rules decide whether to sound an alarm.",
-    "共通の除外ルールが最終判定になった場合、件数と待機状態は更新されません。最初のN件を無視する判定が先に動作し、次に同じ対象の待機を確認します。条件を満たす繰り返し受信は待機の基準時刻を更新します。両方を通過すると一般ルールが鳴らすか判断します。"
+  "공통 제외 규칙으로 알람이 울리지 않기로 결정되면 사건 수와 대기 시간은 그대로입니다. 그 외에는 처음 몇 개의 서로 다른 사건을 세는 규칙이 먼저입니다. 여기서 알람이 울리지 않는다면 같은 대상의 대기도 바뀌지 않습니다. 대기 규칙이 적용될 때는 같은 대상의 조건에 맞는 알림이 들어올 때마다 대기 시간이 다시 시작됩니다. 두 고급 규칙에서 알람을 막지 않았다면 일반 규칙과 앱의 기본 동작 등이 최종 결과를 정합니다.": [
+    "When a common exclusion rule decides there will be no alarm, the event count and the wait stay unchanged. Otherwise, the rule for the first few distinct events applies first. If it prevents an alarm, the wait for the same target stays unchanged. When the wait rule applies, each matching notification for the same target restarts the wait. If neither advanced rule prevents an alarm, general rules and the app’s default action help decide the final result.",
+    "共通の除外ルールでアラームを鳴らさないことが決まれば、イベントの件数と待機時間は変わりません。それ以外は、最初の数件の異なるイベントを数えるルールが先です。そこでアラームを鳴らさない場合は、同じ対象の待機時間も変わりません。待機ルールが適用されると、同じ対象で条件に合う通知が届くたびに待機時間が始めからになります。どちらの高度なルールもアラームを止めなければ、一般ルールやアプリの既定の動作などで最終結果が決まります。"
   ]
 };

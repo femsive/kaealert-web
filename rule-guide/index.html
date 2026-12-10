@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>깨알 규칙 사용 가이드</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/rule-guide/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/rule-guide/favicon-32.png">
+  <link rel="stylesheet" href="../assets/rule-exchange/style.css">
+  <link rel="stylesheet" href="../assets/redesign.css">
+  <link rel="stylesheet" href="../assets/rule-guide/guide.css">
+  <link rel="stylesheet" href="../assets/rule-guide/notifications.css">
+  <link rel="stylesheet" href="../assets/rule-guide/timeline.css">
+  <script type="module" src="../assets/rule-guide/guide.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-ui="skip">본문으로 건너뛰기</a>
+  <header class="top">
+    <div class="shell top-content">
+      <a class="wordmark brand" href="../"><img src="../assets/rule-guide/icon.png" width="36" height="36" alt=""> <span data-ui="brand">깨알</span></a>
+      <nav class="site-nav" data-ui-label="menu" aria-label="주 메뉴">
+        <a href="../rules/" data-ui="builder">규칙 만들기</a>
+        <a href="../help/" data-ui="help">사용 설명서</a>
+        <a href="./" data-ui="title" aria-current="page">규칙 사용 가이드</a>
+        <a href="../help/#faq" data-ui="faq">FAQ</a>
+        <a href="../ai-guide/" data-ui="ai">외부 AI 안내</a>
+        <a href="../privacy/" data-ui="privacy">개인정보</a>
+      </nav>
+      <label class="language-control">
+        <span data-ui="language">언어</span>
+        <select id="site-language">
+          <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <main id="main" class="shell rule-guide" tabindex="-1">
+    <div class="rule-intro">
+      <h1 data-ui="title">규칙 사용 가이드</h1>
+      <p id="guide-intro"></p>
+      <div class="entry-links">
+        <a class="primary-link" href="#general" data-ui="general">일반 규칙</a>
+        <a class="secondary-link" href="#advanced" data-ui="advanced">고급 규칙</a>
+      </div>
+    </div>
+    <div class="guide-layout">
+      <nav class="guide-toc" data-ui-label="toc" aria-label="이 페이지에서" id="guide-toc"></nav>
+      <article class="guide-article" id="guide-content"></article>
+    </div>
+    <noscript>한국어 · English · 日本語 — JavaScript를 켜면 규칙 예시와 타임라인을 볼 수 있습니다.</noscript>
+  </main>
+  <footer class="shell guide-footer">
+    <a href="../rules/" data-ui="builder">규칙 만들기</a>
+    <a href="../help/" data-ui="help">사용 설명서</a>
+    <a href="../help/#faq" data-ui="faq">FAQ</a>
+  </footer>
+</body>
+</html>
