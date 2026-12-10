@@ -29,8 +29,8 @@ export const pageStrings = {
     "使い方と互換性"
   ],
   "일반 규칙과 고급 규칙을 묶을 수 있습니다. 이전 앱의 가져오기와 호환이 필요하면 고급 옵션에서 형식을 선택하세요.": [
-    "Combine standard and advanced rules. For compatibility with an older app, select a format in Advanced options.",
-    "通常ルールと高度なルールをまとめられます。旧版アプリとの互換性が必要な場合は、高度な設定で形式を選んでください。"
+    "Combine general and advanced rules. For compatibility with an older app, select a format in Advanced options.",
+    "一般ルールと高度なルールをまとめられます。旧版アプリとの互換性が必要な場合は、高度な設定で形式を選んでください。"
   ],
   "JSON 검사 및 기존 단일 규칙 불러오기": [
     "Validate JSON or load a single rule",
@@ -73,8 +73,8 @@ export const pageStrings = {
     "対応するルールJSONのみインポートできます。旧業務専用キーや条件には対応していません。バックアップは復元メニューで開き、非対応ファイルはデータ置換前に拒否されます。"
   ],
   "고급 묶음에서 일반·제외 규칙, 최초 몇 건 무시, 대상별 재알람 대기와 일정을 조합할 수 있습니다. 새 항목은 꺼진 상태로 추가됩니다. 감시할 앱을 등록하고 필요한 규칙·일정과 감시를 켜세요.": [
-    "An advanced bundle can include standard and exclusion rules, initial-event suppression, per-target waiting and schedules. New items are imported disabled. Add the app to monitor, then turn on the rules, schedules and monitoring you need.",
-    "高度なバンドルでは通常・除外ルール、最初の数件の抑制、対象別の待機とスケジュールを組み合わせられます。新しい項目は無効で追加されます。監視アプリを登録し、必要な設定と監視を有効にしてください。"
+    "An advanced bundle can include general and exclusion rules, initial-event suppression, per-target waiting and schedules. New items are imported disabled. Add the app to monitor, then turn on the rules, schedules and monitoring you need.",
+    "高度なバンドルでは一般・除外ルール、最初の数件の抑制、対象別の待機とスケジュールを組み合わせられます。新しい項目は無効で追加されます。監視アプリを登録し、必要な設定と監視を有効にしてください。"
   ],
   "이미 저장한 일정에 규칙을 연결하려면?": [
     "How do I link a saved schedule to a rule?",
@@ -232,7 +232,7 @@ export const pageStrings = {
   "추출할 필드 목록": ["Fields to extract", "抽出フィールド一覧"],
   "TEXT_PATTERN은 한 필드 안에서 ASCII 대소문자를 구분하지 않습니다. |는 대안, &는 같은 필드의 필수 조건, ~는 공백 0개 이상, *와 **는 한 줄과 여러 줄, #·#+·#3은 각각 숫자 1개·1개 이상·1~3개입니다. 특수문자는 역슬래시로 이스케이프합니다. NOT_TEXT_PATTERN은 값이 있을 때만 불일치를 검사합니다.": ["TEXT_PATTERN searches one field ignoring ASCII case. Use | for alternatives, & for requirements in that field, ~ for optional whitespace, * within a line, ** across lines, and #, #+, #3 for one, one or more, or one to three digits. Escape special characters with a backslash. NOT_TEXT_PATTERN requires a present, nonmatching field.", "TEXT_PATTERN は同一フィールド内を ASCII 大文字小文字を区別せず検索します。| は選択、& は同一フィールド内の必須条件、~ は空白0個以上、* は1行、** は複数行、#・#+・#3 は数字1個・1個以上・1～3個です。特殊文字はバックスラッシュでエスケープします。NOT_TEXT_PATTERN は値が存在し一致しない場合のみ有効です。"],
   "이 항목의 조건 목록 (비우면 위 조건 사용)": ["Conditions for this item (leave blank to use the form above)", "この項目の条件（空欄なら上の条件を使用）"],
-  "일반 규칙 평가 시점": ["When to evaluate this rule", "通常ルールの評価時点"],
+  "일반 규칙 평가 시점": ["When to evaluate this rule", "一般ルールの評価時点"],
   "상태 처리 후": ["After state tracking", "状態更新後"],
   "상태 처리 전": ["Before state tracking", "状態更新前"],
   "고유 사건 또는 대상 필드 이름": ["Event or target field reference", "イベントまたは対象のフィールド名"],
@@ -412,8 +412,8 @@ export const pageStrings = {
     "ルールの種類"
   ],
   "일반 규칙": [
-    "Ordinary rule",
-    "通常ルール"
+    "General rules",
+    "一般ルール"
   ],
   "일정에서 최초 몇 건 무시": [
     "Ignore the first events in a schedule",
@@ -444,8 +444,8 @@ export const pageStrings = {
     "スケジュールなし"
   ],
   "대상 범위에서 앱별 규칙을 선택하세요. 이 단계를 통과하면 일반 규칙이 울림을 결정합니다.": [
-    "Select an app-specific scope. If this step allows the notification through, ordinary rules decide whether to sound an alarm.",
-    "適用範囲でアプリ別ルールを選択してください。この段階を通過した通知は、通常ルールがアラームを鳴らすか判断します。"
+    "Select an app-specific scope. If this step allows the notification through, general rules decide whether to sound an alarm.",
+    "適用範囲でアプリ別ルールを選択してください。この段階を通過した通知は、一般ルールがアラームを鳴らすか判断します。"
   ],
   "무시할 고유 사건 수 (0~100)": [
     "Unique events to ignore (0–100)",
@@ -820,6 +820,14 @@ export const pageStrings = {
   "원래 앱의 알림음은 그 앱과 Android가 관리합니다. 깨알 경보는 알림을 받은 뒤 규칙과 일정 등의 판정을 거쳐 따로 울립니다.": [
     "The source app and Android control its own notification sounds. KAEALert evaluates matching rules and schedules after receiving the notification and plays a separate alarm.",
     "元の通知音は通知元アプリとAndroidが管理します。KAEALertは通知受信後にルールとスケジュールを評価し、別にアラームを鳴らします。"
+  ],
+  "깨알의 규칙 화면에서 ‘일반 규칙’ 탭을 열고 ‘간편 추가’로 안내에 따라 만들거나 ‘직접 추가’로 조건을 편집하세요. 처음 몇 건의 서로 다른 사건을 무시하거나 같은 대상의 후속 알림을 기다리려면 ‘고급 규칙’ 탭에서 ‘고급 규칙 추가’를 선택하세요.": [
+    "In KAEALert, open “General rules” and choose “Quick add” for guidance or “Add manually” to edit conditions. To skip the first few distinct events or wait for a follow-up for the same target, open “Advanced rules” and choose “Add advanced rule”.",
+    "KAEALertの「一般ルール」タブで、案内に沿って作るなら「かんたん追加」、条件を直接編集するなら「手動で追加」を選びます。最初の数件の異なるイベントを抑制したり、同じ対象の次の通知を待ったりするには、「高度なルール」タブで「高度なルールを追加」を選びます。"
+  ],
+  "처음 몇 건의 서로 다른 사건을 무시하거나 같은 대상의 후속 알림을 기다리는 규칙은 깨알의 ‘고급 규칙’에서 확인할 수 있습니다.": [
+    "In KAEALert, “Advanced rules” contains rules that skip the first few distinct events or wait for a follow-up for the same target.",
+    "最初の数件の異なるイベントを抑制するルールや、同じ対象の次の通知を待つルールは、KAEALertの「高度なルール」で確認できます。"
   ],
   "규칙 작성하기": [
     "Write rules",

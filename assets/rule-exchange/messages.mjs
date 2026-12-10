@@ -516,7 +516,7 @@ export const messages = {
     "高度なルールの評価順序"
   ],
   "공통 제외가 최종 판정이면 횟수와 대기는 그대로입니다. 처음 N개의 고유 사건을 무시하는 단계가 먼저 적용됩니다. 다음으로 같은 대상의 대기를 적용하며, 적격 반복 수신은 대기 기준 시각을 갱신합니다. 두 단계를 통과하면 일반 규칙이 알람 여부를 결정합니다.": [
-    "When a common exclusion wins, counts and waits stay unchanged. The first-events step runs before the wait for the same target. A qualifying repeat restarts that wait. If both steps let a notification through, ordinary rules decide whether to sound an alarm.",
-    "共通の除外ルールが最終判定になった場合、件数と待機状態は更新されません。最初のN件を無視する判定が先に動作し、次に同じ対象の待機を確認します。条件を満たす繰り返し受信は待機の基準時刻を更新します。両方を通過すると通常ルールが鳴らすか判断します。"
+    "When a common exclusion wins, counts and waits stay unchanged. The first-events step runs before the wait for the same target. A qualifying repeat restarts that wait. If both steps let a notification through, general rules decide whether to sound an alarm.",
+    "共通の除外ルールが最終判定になった場合、件数と待機状態は更新されません。最初のN件を無視する判定が先に動作し、次に同じ対象の待機を確認します。条件を満たす繰り返し受信は待機の基準時刻を更新します。両方を通過すると一般ルールが鳴らすか判断します。"
   ]
 };
