@@ -1,0 +1,24 @@
+@import url("./font-jp/pretendard-jp-dynamic-subset.css");
+
+:root {
+  font-family: "Pretendard JP Variable", "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
+}
+:root:lang(ja) {
+  font-family: "Pretendard JP Variable", "Yu Gothic", Meiryo, system-ui, sans-serif;
+}
+
+main h1 { font-weight: 700; line-height: 1.24; letter-spacing: -.018em; }
+main h2 { font-weight: 600; line-height: 1.32; letter-spacing: -.01em; }
+main h3 { font-weight: 600; line-height: 1.38; letter-spacing: -.005em; }
+main p { font-weight: 400; line-height: 1.65; letter-spacing: 0; }
+.home-intro h1 { line-height: 1.18; letter-spacing: -.018em; max-width: 16ch; }
+:is(.notice-title, .rg-timeline-key, .alarm-result) { font-weight: 600; }
+:is(.hint, .rule-note, .proof-label, .rg-stage-explain) { font-weight: 400; line-height: 1.58; }
+:is(main button, .entry-links a, .home-actions a, .site-nav a) { font-weight: 500; }
+:is(.step-time, .rg-window-track time) { font-variant-numeric: tabular-nums; }
+
+/* Use the existing JSON editor's system monospace for code and typed regex. */
+:is(code, pre, #v4-fields, #v4-conditions, #mixed-exclude),
+#conditions fieldset:has([data-op] option[value="REGEX"]:checked) [data-value] {
+  font-family: Consolas, ui-monospace, monospace;
+}
