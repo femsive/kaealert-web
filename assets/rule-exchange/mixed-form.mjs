@@ -11,7 +11,7 @@ const ko = {
   types: { schedules: '일정', rules: '일반 규칙', FIRST_OCCURRENCES: 'A · 처음 몇 사건은 알람 없음', RECEPTION_WAIT: 'B · 같은 대상의 알람 대기' },
 };
 
-export function bindMixed({ readRule, readSchedule, renderJson, show, showError, invalidate }) {
+export function bindMixed({ readExclude, readRule, readSchedule, renderJson, show, showError, invalidate }) {
   const byId = id => document.getElementById(id);
   const bundle = { schedules: [], rules: [], statefulRules: [] };
   const active = () => byId('use-mixed').checked;
@@ -27,13 +27,14 @@ export function bindMixed({ readRule, readSchedule, renderJson, show, showError,
     byId('mixed-stateful').hidden = kind() === 'ordinary';
     byId('mixed-first').hidden = kind() !== 'FIRST_OCCURRENCES';
     byId('mixed-wait').hidden = kind() !== 'RECEPTION_WAIT';
-    byId('rule-enabled').disabled = active();
-    byId('schedule-enabled').disabled = active();
+    byId('rule-enabled').disabled = true;
+    byId('schedule-enabled').disabled = true;
     byId('rule-action').disabled = advanced && kind() !== 'ordinary';
     byId('trial-editor').hidden = !rulesSelected() || (advanced && kind() !== 'ordinary');
-    for (const input of document.querySelectorAll('[data-key]')) {
-      input.querySelector('[data-labeled]').hidden = !['TITLE', 'BODY'].includes(input.querySelector('select').value);
-    }
+    const override = advanced && byId('v4-conditions').value.trim() !== '';
+    byId('conditions').hidden = override;
+    byId('add-condition').disabled = override || byId('conditions').children.length >= 8;
+    if (override) byId('trial-editor').hidden = true;
   }
 
   function list() {
@@ -75,22 +76,15 @@ export function bindMixed({ readRule, readSchedule, renderJson, show, showError,
     invalidate();
   }
 
-  function readKey(id) {
-    const box = byId(id);
-    const [field, token] = box.querySelectorAll('select');
-    if (!field.value) return undefined;
-    return { field: field.value, prefix: box.querySelector('input').value, token: token.value };
-  }
-
   function fragment(id) {
     const text = byId(id).value;
     if (new TextEncoder().encode(text).length > 65536) throw new ExchangeError('SIZE', id, '추출 필드를 확인하세요.');
-    const parsed = decodeExchange('{"formatVersion":4,"value":' + text + '}', 8);
+    const parsed = decodeExchange('{"formatVersion":6,"value":' + text + '}', 8);
     if (!parsed.unsignedIntegerTokensOnly) throw new ExchangeError('VALUE', id, ko.integer);
     return parsed.document.value;
   }
   function serialize(items) {
-    return serializeBundle(byId('use-v4').checked ? { ...items, fields: fragment('v4-fields') } : items);
+    return serializeBundle({ ...items, fields: fragment('v4-fields') });
   }
 
   function append() {
@@ -105,13 +99,15 @@ export function bindMixed({ readRule, readSchedule, renderJson, show, showError,
       scheduleRef = ref;
     }
     if (rulesSelected()) {
-      const { action, name, sourcePackage, conditions, match } = readRule();
+      const fields = fragment('v4-fields');
+      checkFields(fields);
+      const override = byId('v4-conditions').value.trim();
+      const { action, name, sourcePackage, conditions, match } = readRule(fields, !!override);
       const base = { name, sourcePackage, conditions, match, enabled: false };
-      const advanced = byId('use-v4').checked;
-      if (advanced && byId('v4-conditions').value.trim()) base.conditions = fragment('v4-conditions');
+      if (override) base.conditions = fragment('v4-conditions');
       if (scheduleRef) base.scheduleRef = scheduleRef;
       if (kind() === 'ordinary') {
-        next.rules.push({ ...base, ...(advanced ? { phase: byId('v4-phase').value } : {}), action, flowControl: byId('mixed-flow').value });
+        next.rules.push({ ...base, phase: byId('v4-phase').value, action, flowControl: byId('mixed-flow').value });
       } else {
         const first = kind() === 'FIRST_OCCURRENCES';
         const field = first ? 'n' : 'seconds';
@@ -119,16 +115,18 @@ export function bindMixed({ readRule, readSchedule, renderJson, show, showError,
         if (!/^(?:0|[1-9][0-9]*)$/u.test(amount)) throw new ExchangeError('VALUE', field, ko.integer);
         const draft = { ...base, type: kind(), [field]: Number(amount) };
         if (first) {
-          draft.eventKey = advanced ? {fieldRef: byId('v4-key').value} : readKey('mixed-event');
-          const group = advanced ? (byId('v4-group').value ? {fieldRef: byId('v4-group').value} : null) : readKey('mixed-group');
+          draft.eventKey = {fieldRef: byId('v4-key').value};
+          const group = (byId('v4-group').value ? {fieldRef: byId('v4-group').value} : null);
           if (group) draft.groupKey = group;
         } else {
-          draft.targetKey = advanced ? {fieldRef: byId('v4-key').value} : readKey('mixed-target');
+          draft.targetKey = {fieldRef: byId('v4-key').value};
         }
         const exclude = byId('mixed-exclude').value;
+        const excluded = readExclude(fields);
+        if (excluded && exclude.trim()) throw new ExchangeError('VALUE','exclude','숫자 제외 조건과 제외 JSON 중 하나만 사용하세요.');
+        if (excluded) draft.exclude = {conditions:[excluded]};
         if (exclude.trim()) {
-          const prefix = '{"formatVersion":3,"value":';
-          try { draft.exclude = decodeExchange(prefix + exclude + '}', 8).document.value; }
+          try { draft.exclude = fragment('mixed-exclude'); }
           catch (error) {
             if (!(error instanceof ExchangeError)) throw error;
             throw new ExchangeError(error.code, 'exclude', error.message);
@@ -136,8 +134,11 @@ export function bindMixed({ readRule, readSchedule, renderJson, show, showError,
         }
         next.statefulRules.push(draft);
       }
+      serializeBundle({...next,fields});
+      byId('v4-fields').value = JSON.stringify(fields,null,2);
+    } else {
+      serialize(next);
     }
-    serialize(next);
     Object.assign(bundle, next);
     listAndInvalidate();
     if (scheduleRef) byId('mixed-schedule').value = scheduleRef;

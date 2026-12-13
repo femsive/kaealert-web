@@ -7,7 +7,7 @@ const ordinary = (name, sourcePackage, action, conditions, options = {}) => ({
   name, sourcePackage, action, conditions, ...options,
 });
 const mixed = (formatVersion, { schedules = [], rules = [], statefulRules = [], fields = [] }) => ({
-  format, formatVersion, ...(formatVersion === 4 && { fields }), schedules, rules, statefulRules,
+  format, formatVersion, ...(formatVersion === 6 && { fields }), schedules, rules, statefulRules,
 });
 
 const explicit = {
@@ -31,14 +31,20 @@ const stockStatus = content('TITLE', 'CONTAINS', 'Stock notice');
 
 export const examples = {
   latest: {
-    restock: mixed(4, { rules: [restock] }),
-    shipping: mixed(4, {
+    battery: mixed(6, {
+      fields:[{ref:'level',input:'BODY',label:'Battery',separator:':'}],
+      rules:[ordinary('Low battery',null,'ALERT',[
+        {fieldRef:'level',op:'NUMBER_LT',value:'20',unit:'%',position:'SUFFIX',gap:false,scope:'PAREN_END'}
+      ])],
+    }),
+    restock: mixed(6, { rules: [restock] }),
+    shipping: mixed(6, {
       rules: [ordinary('Delivery with a star and reference', app, 'ALERT', [
         content('TITLE', 'TEXT_PATTERN', 'Delivered\\*'),
         content('BODY', 'REGEX', 'Order-[0-9]{4};'),
       ])],
     }),
-    totals: mixed(4, {
+    totals: mixed(6, {
       fields: [field('quantity', 'Quantity')],
       rules: [ordinary('One to three items', app, 'ALERT', [
         extracted('quantity', 'EQUALS', '1'),
@@ -46,7 +52,7 @@ export const examples = {
         extracted('quantity', 'EQUALS', '3'),
       ], { match: 'ANY' })],
     }),
-    schedules: mixed(4, {
+    schedules: mixed(6, {
       schedules: [
         explicit,
         recurring('s2', 'Daily reading', 'DAILY'),
@@ -57,7 +63,7 @@ export const examples = {
       ],
       rules: [delivery],
     }),
-    advanced: mixed(4, {
+    advanced: mixed(6, {
       fields: [field('event', 'Event'), field('item', 'Item')],
       schedules: [{ ...explicit, name: 'Stock watch window' }],
       rules: [
@@ -78,18 +84,5 @@ export const examples = {
       ],
     }),
   },
-  legacy: {
-    v1: { format, formatVersion: 1, rule: restock },
-    v2: { format, formatVersion: 2, schedule: explicit, rule: delivery },
-    v3: mixed(3, {
-      rules: [ordinary('Alert on other stock notices', app, 'ALERT', [stockStatus])],
-      statefulRules: [{
-        type: 'RECEPTION_WAIT', name: 'Wait by item', sourcePackage: app,
-        conditions: [stockStatus], seconds: 60,
-        targetKey: { field: 'BODY', prefix: 'item=', token: 'ASCII_TOKEN' },
-      }],
-    }),
-  },
 };
-
 export const exampleText = document => JSON.stringify(document, null, 2);

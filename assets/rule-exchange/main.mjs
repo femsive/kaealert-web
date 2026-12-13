@@ -1,8 +1,10 @@
-import { ACTIONS, ExchangeError, MAX_CONDITIONS, parseExchange, serializeRule, testRule } from './exchange.mjs';
+import {numberEditor, bindExclusion} from './number-editor.mjs';
+import {selection,checkFields} from './mixed-exchange.mjs';
+import { ExchangeError, MAX_CONDITIONS, parseExchange, testRule } from './exchange.mjs';
 import { errorText, localize, t, translateTree } from './i18n.mjs';
 import { bindMixed } from './mixed-form.mjs';
 import { bindCopy } from './copy.mjs';
-import { MAX_INTERVALS, serializeSelection, WEEKDAYS } from './schedule-exchange.mjs';
+import { MAX_INTERVALS, WEEKDAYS } from './schedule-exchange.mjs';
 
 const byId = id => document.getElementById(id);
 const ruleForm = byId('rule-form');
@@ -83,7 +85,8 @@ function addCondition(data = { field: 'BODY', op: 'CONTAINS', value: '' }) {
     updateOperator();
     if (op.selectedOptions[0]?.disabled) op.value = 'CONTAINS';
   });
-  const read = () => ({
+  const numeric = numberEditor(row, field, op, value);
+  const read = fields => numeric.active() ? numeric.read(fields) : ({
     field: field.value,
     op: op.value,
     value: escaped ? readJsonString(value.value, 'rule.conditions[' + [...conditions.children].indexOf(row) + '].value') : value.value,
@@ -103,14 +106,14 @@ function addCondition(data = { field: 'BODY', op: 'CONTAINS', value: '' }) {
   return field;
 }
 
-function readRule() {
+function readRule(fields = [], override = false) {
   return {
     name: byId('rule-name').value,
     sourcePackage: byId('rule-scope').value === 'app' ? byId('rule-package').value : null,
     enabled: byId('rule-enabled').checked,
     action: byId('rule-action').value,
     match: byId('rule-match').value,
-    conditions: [...conditionReaders.values()].map(read => read()),
+    conditions: override ? [] : [...conditionReaders.values()].map(read => read(fields)),
   };
 }
 
@@ -118,7 +121,7 @@ function applyRule(rule) {
   byId('rule-name').value = rule.name;
   byId('rule-scope').value = rule.sourcePackage === null ? 'common' : 'app';
   byId('rule-package').value = rule.sourcePackage ?? '';
-  byId('rule-enabled').checked = rule.enabled;
+  byId('rule-enabled').checked = false;
   byId('rule-action').value = rule.action;
   byId('rule-match').value = rule.match;
   conditions.replaceChildren();
@@ -133,7 +136,7 @@ function renderJson(text) {
   copy.disabled = false;
   show('copy-status');
   const result = JSON.parse(text);
-  if (result.formatVersion === 4) {
+  if (result.formatVersion === 6 || result.formatVersion === 4) {
     show('compatibility-status', '깨알에서 가져오기 미리보기를 확인하세요. 고급 묶음의 새 항목은 꺼진 상태로 저장됩니다.');
     return;
   }
@@ -245,7 +248,7 @@ function readJsonString(value, path) {
   return decoded;
 }
 
-const mixed = bindMixed({ readRule, readSchedule, renderJson, show, showError, invalidate });
+const mixed = bindMixed({ readExclude:bindExclusion(), readRule, readSchedule, renderJson, show, showError, invalidate });
 
 byId('add-condition').addEventListener('click', () => {
   if (conditions.children.length >= MAX_CONDITIONS) return;
@@ -261,10 +264,9 @@ ruleForm.addEventListener('input', event => {
 ruleForm.addEventListener('submit', event => {
   event.preventDefault();
   try {
-    renderJson(mixed.active() ? mixed.serialize() : serializeSelection({
-      rule: ruleMode.checked ? readRule() : null,
-      schedule: scheduleMode.checked ? readSchedule() : null,
-    }));
+    const fields = [];
+    const rule = !mixed.active() && ruleMode.checked ? readRule(fields) : null;
+    renderJson(mixed.active() ? mixed.serialize() : selection(rule, scheduleMode.checked ? readSchedule() : null, fields));
     show('form-status', 'JSON을 만들었습니다.', 'ok');
   } catch (error) {
     if (!(error instanceof ExchangeError)) throw error;
@@ -276,7 +278,7 @@ ruleForm.addEventListener('submit', event => {
 byId('load').addEventListener('click', () => {
   try {
     const rule = parseExchange(byId('json-input').value);
-    const text = serializeRule(rule);
+    const text = selection(rule,null);
     applyRule(rule);
     byId('use-mixed').checked = false;
     ruleMode.checked = true;
@@ -304,9 +306,10 @@ trialForm.addEventListener('input', () => {
 trialForm.addEventListener('submit', event => {
   event.preventDefault();
   try {
-    const result = testRule(readRule(), {
+    const fields = [];
+    const result = testRule(readRule(fields), {
       title: sampleValue('title'), body: sampleValue('body'), sourcePackage: byId('sample-package').value,
-    });
+    }, checkFields(fields));
     if (result.status === 'outside-scope') {
       show('trial-status', '시험 패키지가 규칙의 대상과 다릅니다.');
       return;
@@ -314,7 +317,7 @@ trialForm.addEventListener('submit', event => {
     show('trial-status', () => {
       const labels = result.results.map((matched, index) =>
         t('조건 {number}', { number: index + 1 }) + ' ' + t(matched ? '일치' : '미일치'));
-      const outcome = result.status === 'matched' ? t('일치 ·') + ' ' + t(ACTIONS[result.action]) : t('미일치');
+      const outcome = result.status === 'matched' ? t('일치') : t('미일치');
       return outcome + ' (' + labels.join(', ') + ')';
     }, result.status === 'matched' ? 'ok' : '');
   } catch (error) {

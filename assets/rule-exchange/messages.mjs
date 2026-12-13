@@ -1,4 +1,9 @@
 export const messages = {
+  "숫자 제외 조건과 제외 JSON 중 하나만 사용하세요.": ["Use either numeric exclusion or exclusion JSON.", "数値の除外条件と除外 JSON のいずれかを使用してください。"],
+  "예: 배송 완료": ["Example: Delivered", "例：配達完了"],
+  "예: 배송": ["Example: Delivery", "例：配送"],
+  "예: 도착": ["Example: Arrived", "例：到着"],
+  "지원하는 교환 JSON을 입력하세요.": ["Enter a supported exchange document.", "対応する交換 JSON を入力してください。"],
   "AI 지침 전체를 복사했습니다.": [
     "Copied all AI instructions.",
     "AIガイドをすべてコピーしました。"

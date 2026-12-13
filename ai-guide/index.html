@@ -46,15 +46,8 @@
       <section class="card" aria-labelledby="guide-heading">
         <div class="heading-line">
           <h2 id="guide-heading" data-guide-label="prompt">복사용 기술 지침</h2>
-          <button id="copy-guide" type="button" class="secondary" data-guide-label="copy" disabled>선택한 지침 복사</button>
+          <button id="copy-guide" type="button" class="secondary" data-guide-label="copy" disabled>지침 복사</button>
         </div>
-        <label for="guide-format" data-guide-label="mode">지침 형식</label>
-        <select id="guide-format" aria-controls="ai-instructions ai-examples">
-          <option value="latest" data-guide-label="latest">최신 앱 · JSON v4</option>
-          <option value="v1" data-guide-label="v1">호환 · v1 단일 규칙</option>
-          <option value="v2" data-guide-label="v2">호환 · v2 일정과 규칙</option>
-          <option value="v3" data-guide-label="v3">호환 · v3 규칙 묶음</option>
-        </select>
         <textarea id="ai-instructions" class="code guide-source" rows="14" readonly spellcheck="false" aria-labelledby="guide-heading"></textarea>
         <div id="guide-copy-status" class="status" role="status"></div>
       </section>

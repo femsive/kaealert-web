@@ -51,7 +51,7 @@ export function checkFields(items) {
     }
     const signature = [row.input,row.label,row.separator,row.columnSeparator,row.index,row.pick ?? 'UNIQUE',
       row.trim ?? 'ASCII_EDGE',row.case ?? 'EXACT',row.validate ?? 'TEXT'];
-    result.set(row.ref, {input:row.input, signature});
+    result.set(row.ref, {...row, signature});
   }
   return result;
 }
@@ -71,7 +71,7 @@ function checkKey(key, path, fields) {
   if (!['ASCII_ALNUM', 'ASCII_TOKEN'].includes(key.token)) invalid(path + '.token', '지원하는 키 문자 범위를 선택하세요.');
 }
 
-function checkStateful(item, refs, path, fields) {
+function checkStateful(item, refs, path, fields, numeric) {
   const first = item?.type === 'FIRST_OCCURRENCES';
   if (!first && item?.type !== 'RECEPTION_WAIT') invalid(path + '.type', '지원하는 규칙 종류를 선택하세요.');
   const limit = first ? 'n' : 'seconds';
@@ -83,7 +83,7 @@ function checkStateful(item, refs, path, fields) {
   const testConditions = (group, groupPath) => atPath(groupPath, () => validateRule({
     action: 'ALERT', name: item.name, sourcePackage: item.sourcePackage,
     conditions: group.conditions, ...(Object.hasOwn(group, 'match') ? { match: group.match } : {}),
-  }, fields));
+  }, fields, numeric));
   testConditions(item, path);
   if (Object.hasOwn(item, 'exclude')) {
     keys(item.exclude, path + '.exclude', ['conditions'], ['match']);
@@ -106,8 +106,9 @@ export function parseRuleDocument(text) {
   const { document, versionToken, unsignedIntegerTokensOnly } = decodeExchange(text, 8);
   if (versionToken === '1' || versionToken === '2') return parseScheduleDocument(text);
   if (document?.format !== FORMAT) invalid('format', '깨알 규칙 교환 형식을 입력하세요.');
-  const advanced = versionToken === '4';
-  if (!advanced && versionToken !== '3') invalid('formatVersion', '버전은 숫자 1, 2 또는 3으로 표기하세요.');
+  const numeric = versionToken === '6';
+  const advanced = numeric || versionToken === '4';
+  if (!advanced && versionToken !== '3') invalid('formatVersion', '지원하는 교환 JSON을 입력하세요.');
   if (!unsignedIntegerTokensOnly) invalid('$', '정수 필드에 음수, 소수 또는 지수 표기를 사용할 수 없습니다.');
   keys(document, '$', ['format', 'formatVersion', 'schedules', 'rules', 'statefulRules', ...(advanced ? ['fields'] : [])]);
   const fields = advanced ? checkFields(document.fields) : null;
@@ -134,16 +135,22 @@ export function parseRuleDocument(text) {
       invalid(path + '.flowControl', '계속 평가 또는 평가 중단을 선택하세요.');
     }
     if (Object.hasOwn(rule, 'scheduleRef')) checkRef(scheduleRef, refs, path + '.scheduleRef');
-    atPath(path, () => validateRule(body, fields));
+    atPath(path, () => validateRule(body, fields, numeric));
   });
-  document.statefulRules.forEach((item, i) => checkStateful(item, refs, 'statefulRules[' + i + ']', fields));
+  document.statefulRules.forEach((item, i) => checkStateful(item, refs, 'statefulRules[' + i + ']', fields, numeric));
   return document;
 }
 
 export function serializeBundle(bundle) {
-  const document = { format: FORMAT, formatVersion: Object.hasOwn(bundle, 'fields') ? 4 : 3, ...bundle };
+  const document = { format: FORMAT, fields: [], ...bundle, formatVersion: 6 };
   const compact = JSON.stringify(document);
   parseRuleDocument(compact);
   const pretty = JSON.stringify(document, null, 2);
   return encoder.encode(pretty).length <= MAX_BUNDLE_BYTES ? pretty : compact;
+}
+
+export function selection(rule, schedule, fields = []) {
+  const schedules = schedule ? [{...schedule, ref:'s1', enabled:false}] : [];
+  const rules = rule ? [{...rule,enabled:false,...(schedule ? {scheduleRef:'s1'} : {})}] : [];
+  return serializeBundle({fields, rules, schedules, statefulRules:[]});
 }

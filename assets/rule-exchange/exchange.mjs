@@ -1,3 +1,4 @@
+import {operators, validNumber, scaled, compare} from './numeric.mjs';
 import { compileTextPattern } from './text-pattern.mjs';
 export const FORMAT = 'kaealert-rule-exchange';
 export const MAX_BYTES = 8 * 1024;
@@ -120,7 +121,7 @@ function validateExchange(document) {
   return validateRule(document.rule);
 }
 
-export function validateRule(rule, fields = null) {
+export function validateRule(rule, fields = null, numeric = false) {
   objectKeys(rule, 'rule', ['name', 'sourcePackage', 'action', 'conditions'], ['enabled', 'match']);
   checkedText(rule.name, 'rule.name', 80, true);
   if (rule.sourcePackage !== null) {
@@ -142,6 +143,16 @@ export function validateRule(rule, fields = null) {
     const path = 'rule.conditions[' + index + ']';
     const ref = fields !== null && Object.hasOwn(condition ?? {}, 'fieldRef');
     const { op, value } = condition ?? {};
+    if (numeric && operators.includes(op)) {
+      objectKeys(condition,path,[ref ? 'fieldRef' : 'field','op','value','unit','position','gap','scope']);
+      const row = ref ? fields.get(condition.fieldRef) : null;
+      if ((ref && !row) || !validNumber(condition,row)) fail('VALUE',path,'추출 필드를 확인하세요.');
+      const signature = JSON.stringify([row?.signature ?? condition.field,op,String(scaled(value)),
+        condition.position,condition.unit,condition.gap,condition.scope]);
+      if (seen.has(signature)) fail('DUPLICATE_CONDITION',path,'동일한 조건이 이미 있습니다.');
+      seen.add(signature);
+      return condition;
+    }
     const free = fields !== null && ['EXISTS', 'NOT_EXISTS'].includes(op);
     objectKeys(condition, path, [ref ? 'fieldRef' : 'field', 'op', ...(free ? [] : ['value'])]);
     const row = ref ? fields.get(condition.fieldRef) : null;
@@ -265,8 +276,8 @@ function compilePattern(pattern, path) {
   }
 }
 
-export function testRule(rule, { title, body, sourcePackage }) {
-  const normalized = validateExchange({ format: FORMAT, formatVersion: 1, rule });
+export function testRule(rule, { title, body, sourcePackage }, fields = null) {
+  const normalized = validateRule(rule, fields, !!fields);
   for (const [field, text] of Object.entries({ title, body })) {
     if (text !== null && typeof text !== 'string') fail('TYPE', field, '시험 값은 문자열 또는 누락이어야 합니다.');
     if (text !== null && text.length > MAX_SAMPLE) fail('SAMPLE_LENGTH', field, '시험 제목과 본문은 각각 4,096자 이하여야 합니다.');
@@ -274,6 +285,11 @@ export function testRule(rule, { title, body, sourcePackage }) {
   if (normalized.sourcePackage !== null && normalized.sourcePackage !== sourcePackage) return { status: 'outside-scope' };
 
   const results = normalized.conditions.map(({ field, op, value }, index) => {
+    if (operators.includes(op)) {
+      const condition = normalized.conditions[index];
+      const row = fields.get(condition.fieldRef);
+      return compare(condition,row,(row?.input ?? field) === 'TITLE' ? title : body).matched;
+    }
     const pattern = op === 'REGEX' ? compilePattern(value, 'rule.conditions[' + index + '].value') : null;
     const inputs = field === 'TITLE' ? [title] : field === 'BODY' ? [body] : [title, body];
     return inputs.some(text => {

@@ -3,7 +3,7 @@ import { currentLanguage } from './i18n.mjs';
 import { examples, exampleText } from './ai-examples.mjs';
 import { getGuide, guideUi, guideExamples } from './ai-strings.mjs';
 
-const format = document.querySelector('#guide-format');
+
 const source = document.querySelector('#ai-instructions');
 const copy = document.querySelector('#copy-guide');
 const status = document.querySelector('#guide-copy-status');
@@ -18,16 +18,15 @@ function updateGuide() {
     node.textContent = labels[node.dataset.guideLabel];
   }
   document.title = labels.title + ' · KAEALert';
-  const mode = format.value;
-  source.value = getGuide(language, mode);
-  const samples = mode === 'latest'
-    ? Object.entries(examples.latest) : [['legacyExample', examples.legacy[mode]]];
+
+  source.value = getGuide(language);
+  const samples = Object.entries(examples.latest);
   sampleList.replaceChildren(...samples.map(([key, example]) => {
     const item = exampleView.content.cloneNode(true);
     item.querySelector('summary').textContent = labels[key];
-    item.querySelector('p').textContent = guideExamples[language][mode === 'latest' ? key : mode];
+    item.querySelector('p').textContent = guideExamples[language][key];
     const code = item.querySelector('code');
-    code.dataset.exampleId = mode === 'latest' ? key : mode;
+    code.dataset.exampleId = key;
     code.textContent = exampleText(example);
     return item;
   }));
@@ -36,7 +35,7 @@ function updateGuide() {
   status.dataset.tone = '';
 }
 
-format.addEventListener('change', updateGuide);
+
 document.addEventListener('kaealert-language-change', updateGuide);
 updateGuide();
 copy.disabled = false;
