@@ -1,0 +1,19 @@
+#guide-format { max-inline-size: 25rem; }
+#guide-copy-status { min-block-size: 1em; }
+#ai-examples pre { max-block-size: 22rem; }
+
+@media (prefers-color-scheme: dark) {
+  :root:has(.ai-guide) {
+    color-scheme: dark;
+    background: #201a27;
+    --ink: #f2eaf7;
+    --muted: #c8bbd2;
+    --line: #574762;
+    --accent: #e0c2fa;
+  }
+  .ai-guide .card { background: #2d2535; }
+  .ai-guide :is(select, textarea[readonly], pre) { background: #221b2b; border-color: var(--line); }
+  .ai-guide .secondary { background: #ddc5f0; color: #291b37; }
+  .ai-guide .status[data-tone=ok] { color: #a6e6b7; }
+  .ai-guide .status[data-tone=error] { color: #ffb2c5; }
+}
