@@ -7,6 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'; connect-src 'none'">
   <title>깨알 도움말과 FAQ</title>
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="../assets/rule-exchange/style.css">
   <script type="module" src="../assets/rule-exchange/i18n.mjs"></script>
   <link rel="stylesheet" href="../assets/redesign.css">
@@ -24,14 +26,24 @@
         <a href="../ai-guide/">외부 AI 안내</a>
         <a href="../privacy/">개인정보</a>
       </nav>
-      <label class="language-control">
-        <span>언어</span>
-        <select id="site-language">
-          <option value="ko">한국어</option>
-          <option value="en">English</option>
-          <option value="ja">日本語</option>
-        </select>
-      </label>
+      <div class="site-preferences">
+        <label class="language-control">
+          <span>언어</span>
+          <select id="site-language">
+            <option value="ko">한국어</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+          </select>
+        </label>
+        <label class="theme-control" hidden>
+          <span id="site-theme-label">테마</span>
+          <select id="site-theme">
+            <option value="system">시스템 설정 따름</option>
+            <option value="light">라이트</option>
+            <option value="dark">다크</option>
+          </select>
+        </label>
+      </div>
     </div>
   </header>
   <main class="shell guide">
@@ -105,7 +117,7 @@
           <details><summary>일정이 있으면 언제 알람이 동작하나요?</summary><p>연결한 일정이 켜져 있으면, 지정한 시간에 받은 알림에만 그 규칙을 적용합니다. 알람이 울리려면 감시와 권한이 필요하며 규칙의 동작과 다른 규칙에도 영향을 받습니다.</p></details>
           <details><summary>일반 알림 게시 권한과 알림 접근 권한은 무엇이 다른가요?</summary><p>일반 알림 게시 권한은 깨알이 자체 알림을 표시하는 데 사용합니다. 알림 접근 권한은 깨알이 다른 앱의 Android 알림을 읽는 데 사용합니다.</p></details>
           <details><summary>이미 저장한 일정에 규칙을 연결하려면?</summary><p>깨알에서 규칙을 열어 일정을 선택하세요. 웹에서 규칙과 일정을 함께 만들면 새 일정에 새 규칙이 연결됩니다.</p></details>
-          <details><summary>가져오기가 안 되면 무엇을 확인하나요?</summary><p>규칙 생성기의 JSON 검사로 파일을 확인하세요. 앱에서 형식을 지원하지 않는다고 나오면 비공개 테스트에 참여한 계정으로 Google Play의 업데이트를 확인하세요.</p></details>
+          <details><summary>가져오기가 안 되면 무엇을 확인하나요?</summary><p><a href="../rules/">규칙 만들기</a>에서 JSON 검사로 파일을 확인하세요. 앱에서 형식을 지원하지 않는다고 나오면 비공개 테스트에 참여한 계정으로 Google Play의 업데이트를 확인하세요.</p></details>
           <details><summary>일정이 포함된 파일을 가져올 수 없다면?</summary><p>설치된 앱이 규칙만 가져올 수 있다면 웹에서 규칙만 만들고, 일정은 앱에서 직접 설정하세요. 가져오기 메뉴 자체가 없다면 Google Play에서 업데이트를 확인하세요.</p></details>
           <details><summary>무료 한도와 Pro 조건은 어떻게 적용되나요?</summary><p>무료 한도는 사용자 규칙 5개와 일정 3개입니다. 사용자 규칙은 공통·앱별과 활성·비활성을 함께 셉니다. 반복 일정과 특정 날짜 선택 일정을 새로 추가하려면 Pro가 필요합니다. 웹에서 JSON을 만들 수 있어도 앱에서 한도와 사용 권한을 다시 확인합니다.</p></details>
           <details><summary>중복이나 겹침 경고가 나오면 어떻게 하나요?</summary><p>내용이 같은 기존 항목이 있으면 가져오기를 차단합니다. 이름만 같고 내용이 다르면 별도 항목으로 추가할지 확인합니다. 별개 일정의 시간 겹침은 안내로 표시하며 앱에서 함께 보관할 수 있습니다. 반복이 포함된 겹침 확인은 한 달 범위에서 이뤄집니다. 같은 일정 안의 명시 구간이 서로 겹치면 수정해야 합니다.</p></details>

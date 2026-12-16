@@ -1,0 +1,93 @@
+:root { color-scheme: light; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { color-scheme: dark; }
+}
+
+:root[data-theme="dark"] { color-scheme: dark; }
+
+:root {
+  --page: light-dark(#fdfbfe, #201a27);
+  --ink: light-dark(#211929, #f2eaf7);
+  --muted: light-dark(#575063, #c8bbd2);
+  --line: light-dark(#ddd5e4, #655572);
+  --border: light-dark(#887a98, #a291ae);
+  --surface: light-dark(#fff, #2d2535);
+  --field: light-dark(#fff, #221b2b);
+  --wash: light-dark(#f5f1f7, #352b40);
+  --code: light-dark(#f8f7fc, #221b2b);
+  --accent: light-dark(#624187, #e0c2fa);
+  --on-accent: light-dark(#fff, #291b37);
+  --accent-soft: light-dark(#f0e9f5, #433253);
+  --on-accent-soft: light-dark(#4b3268, #f0ddfb);
+  --highlight: light-dark(#e9d9f9, #55406b);
+  --on-highlight: light-dark(#321749, #faebff);
+  --neutral: light-dark(#efedf1, #352e3d);
+  --on-neutral: light-dark(#403747, #e0d5e7);
+  --warning: light-dark(#f3e5f4, #4c304e);
+  --on-warning: light-dark(#582c61, #f4d4f5);
+  --error: light-dark(#922744, #ffb2c5);
+  --success: light-dark(#17633b, #a6e6b7);
+  --focus: light-dark(#8253b5, #dfb8ff);
+  --nav: light-dark(#251d2f, #191320);
+  --nav-text: #fff;
+  --nav-link: #eee6ff;
+  --nav-field: #382a46;
+  --nav-line: #c6b5d6;
+  --hero: light-dark(#2d2338, #302439);
+  --hero-note: #e0d3f6;
+  --hero-line: #7b6891;
+
+  background: var(--page);
+  color: var(--ink);
+}
+
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.site-preferences {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .35rem .75rem;
+  min-width: 0;
+  max-width: 100%;
+  margin-inline-start: auto;
+}
+
+.theme-control {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  font-size: .875rem;
+}
+
+.theme-control > span { flex: none; white-space: nowrap; }
+.theme-control[hidden] { display: none; }
+::placeholder { color: var(--muted); opacity: 1; }
+
+.theme-control select {
+  min-width: 0;
+  width: auto;
+  max-width: 100%;
+  min-height: 41px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 8px 10px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--field);
+}
+
+.top .site-preferences :is(.language-control, .theme-control) { margin: 0; }
+.top .site-preferences select {
+  color-scheme: dark;
+  background: var(--nav-field);
+  color: var(--nav-text);
+  border-color: var(--nav-line);
+}
+.top :focus-visible { outline-color: var(--nav-line); }

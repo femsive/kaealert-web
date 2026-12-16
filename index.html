@@ -8,6 +8,8 @@
   <meta name="description" content="깨알 알림 규칙과 일정을 만들고 예시 알림으로 규칙을 시험하세요. 앱 설정 도움말과 AI용 규칙 작성 지침을 제공합니다.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'; connect-src 'none'">
   <title>KAEALert(깨알)</title>
+  <script src="./assets/theme.js"></script>
+  <link rel="stylesheet" href="./assets/theme.css">
   <link rel="stylesheet" href="./assets/rule-exchange/style.css">
   <script type="module" src="./assets/rule-exchange/i18n.mjs"></script>
   <link rel="stylesheet" href="./assets/redesign.css">
@@ -18,20 +20,30 @@
     <div class="shell top-content">
       <a class="wordmark" href="./" aria-current="page">깨알</a>
       <nav class="site-nav" aria-label="주 메뉴">
-        <a href="./rules/">규칙 생성기</a>
+        <a href="./rules/">규칙 만들기</a>
         <a href="./help/">사용 설명서</a>
         <a href="./help/#faq">FAQ</a>
         <a href="./ai-guide/">외부 AI 안내</a>
         <a href="./privacy/">개인정보</a>
       </nav>
-      <label class="language-control">
-        <span>언어</span>
-        <select id="site-language">
-          <option value="ko">한국어</option>
-          <option value="en">English</option>
-          <option value="ja">日本語</option>
-        </select>
-      </label>
+      <div class="site-preferences">
+        <label class="language-control">
+          <span>언어</span>
+          <select id="site-language">
+            <option value="ko">한국어</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+          </select>
+        </label>
+        <label class="theme-control" hidden>
+          <span id="site-theme-label">테마</span>
+          <select id="site-theme">
+            <option value="system">시스템 설정 따름</option>
+            <option value="light">라이트</option>
+            <option value="dark">다크</option>
+          </select>
+        </label>
+      </div>
     </div>
   </header>
   <main class="shell home">
@@ -40,7 +52,7 @@
         <img class="product-icon" src="./assets/icon.png" width="58" height="58" alt=""><p class="product-name">KAEALert</p><h1 id="home-title">중요한 알림을 놓치지 않도록</h1>
         <p>감시할 Android 앱을 고르고 어떤 알림에 알람을 울릴지 정하세요. 제목이나 본문에 조건을 걸고, 일정으로 규칙을 적용할 시간을 정할 수 있습니다.</p>
         <div class="home-actions">
-          <a class="home-primary" href="./rules/">알림 규칙·일정 만들기</a>
+          <a class="home-primary" href="./rules/">규칙 만들기</a>
           <a class="home-secondary" href="./help/#start">앱 설정 방법</a>
         </div>
         <p class="home-note"><a href="https://play.google.com/store/apps/details?id=io.femsive.kaealert">Google Play에서 열기</a><br>비공개 테스트 참여 계정에서 설치할 수 있습니다.</p>

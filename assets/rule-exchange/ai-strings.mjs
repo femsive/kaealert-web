@@ -126,7 +126,7 @@ export const guideUi = {
   "ko": {
     "title": "외부 AI 규칙·일정 생성 지침",
     "intro": "실제 알림이나 개인정보 대신 합성 문구를 사용하고, 아래 지침을 외부 AI에 복사하세요.",
-    "review": "생성 결과를 규칙 생성기에서 검사하고, 깨알의 JSON 가져오기 미리보기에서 확인한 뒤 저장하세요.",
+    "review": "생성 결과를 ‘규칙 만들기’에서 검사하고, 깨알의 JSON 가져오기 미리보기에서 확인한 뒤 저장하세요.",
     "help": "가져오기 도움말",
     "prompt": "복사용 기술 지침",
     "copy": "지침 복사",
@@ -145,7 +145,7 @@ export const guideUi = {
   "en": {
     "title": "External AI rule and schedule guide",
     "intro": "Copy the instructions below into an external AI. Use synthetic samples without real notifications or personal information.",
-    "review": "Check the output in the rule generator, then use KAEALert’s JSON import preview before saving.",
+    "review": "Use Create rules to check the output, then use KAEALert’s JSON import preview before saving.",
     "help": "Import help",
     "prompt": "Technical instructions",
     "copy": "Copy instructions",
@@ -164,7 +164,7 @@ export const guideUi = {
   "ja": {
     "title": "外部 AI 用ルール・スケジュール作成ガイド",
     "intro": "実際の通知や個人情報の代わりに架空の文面を使い、下の指示を外部 AI にコピーします。",
-    "review": "結果をルール作成ツールで検査し、KAEALert の JSON 読み込みプレビューで確認してから保存します。",
+    "review": "「ルールを作成」で結果を検査し、KAEALert の JSON 読み込みプレビューで確認してから保存します。",
     "help": "読み込みヘルプ",
     "prompt": "コピー用の技術指示",
     "copy": "指示をコピー",

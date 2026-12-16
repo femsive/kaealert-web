@@ -6,10 +6,10 @@
   border-radius: 13px;
   padding: 0;
   overflow-wrap: anywhere;
-  background: #fff;
+  background: var(--surface);
 }
 .comparison-notice .notice-device {
-  background: #f4eef8;
+  background: var(--wash);
   border-radius: 12px 12px 0 0;
   padding: 11px 14px 13px;
 }
@@ -19,12 +19,12 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 3px 12px;
-  border-bottom: 1px solid #e6d9ed;
+  border-bottom: 1px solid var(--line);
   padding-bottom: 7px;
   margin-bottom: 7px;
 }
 .comparison-notice .notice-app {
-  color: #4e3365;
+  color: var(--on-accent-soft);
   font-size: .84rem;
   font-weight: 720;
 }
@@ -39,8 +39,8 @@
   min-width: 1.35em;
   margin-inline-start: 1px;
   border-radius: 4px;
-  background: #e7dbef;
-  color: #4e3365;
+  background: var(--accent-soft);
+  color: var(--on-accent-soft);
 }
 .comparison-notice .notice-title {
   margin: 0;
@@ -53,19 +53,19 @@
   font-size: .94rem;
   line-height: 1.5;
   margin: 3px 0 0;
-  color: #4f4458;
+  color: var(--muted);
 }
 .comparison-notice .notice-field-state {
   color: var(--muted);
   font-size: .84rem;
 }
 .comparison-notice mark {
-  background: #e8d6fa;
-  color: #321749;
+  background: var(--highlight);
+  color: var(--on-highlight);
   padding-inline: 2px;
   font-weight: 750;
   text-decoration: underline;
-  text-decoration-color: #694287;
+  text-decoration-color: var(--accent);
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
   box-decoration-break: clone;
@@ -87,8 +87,8 @@
 }
 .comparison-notice .notice-decisions dt { font-size: .82rem; }
 .comparison-notice .notice-decisions dd { font-size: .91rem; font-weight: 650; }
-.comparison-notice .notice-match[data-match="true"] { color: #624187; }
-.comparison-notice .notice-match[data-match="false"] { color: #4f4458; }
+.comparison-notice .notice-match[data-match="true"] { color: var(--accent); }
+.comparison-notice .notice-match[data-match="false"] { color: var(--muted); }
 .comparison-notice .notice-result { color: var(--ink); font-weight: 750; }
 .comparison-notice .notice-sr {
   position: absolute;

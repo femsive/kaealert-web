@@ -81,16 +81,16 @@ export const pageStrings = {
     "保存済みのスケジュールをルールに紐付けるには？"
   ],
   "깨알에서 규칙을 열어 일정을 선택하세요. 웹에서 규칙과 일정을 함께 만들면 새 일정에 새 규칙이 연결됩니다.": [
-    "Open the rule in KAEALert and select the schedule. Creating both in the builder links the new rule to the new schedule.",
+    "Open the rule in KAEALert and select the schedule. Creating both on the website links the new rule to the new schedule.",
     "アプリでルールを開いてスケジュールを選びます。ウェブで両方を作成すると、新しいスケジュールに新しいルールが紐付きます。"
   ],
   "가져오기가 안 되면 무엇을 확인하나요?": [
     "What should I check if import fails?",
     "インポートできないときは？"
   ],
-  "규칙 생성기의 JSON 검사로 파일을 확인하세요. 앱에서 형식을 지원하지 않는다고 나오면 비공개 테스트에 참여한 계정으로 Google Play의 업데이트를 확인하세요.": [
-    "Use Validate JSON in the rule builder. If the app reports an unsupported format, check for an update on Google Play using your enrolled account.",
-    "ルール作成ツールのJSON検証で確認します。非対応と表示されたら、参加アカウントでGoogle Playの更新を確認してください。"
+  "에서 JSON 검사로 파일을 확인하세요. 앱에서 형식을 지원하지 않는다고 나오면 비공개 테스트에 참여한 계정으로 Google Play의 업데이트를 확인하세요.": [
+    " is where you can use Validate JSON to check the file. If the app reports an unsupported format, check for an update on Google Play using your enrolled account.",
+    "のJSON検証でファイルを確認します。非対応と表示されたら、参加アカウントでGoogle Playの更新を確認してください。"
   ],
   "일정이 포함된 파일을 가져올 수 없다면?": [
     "What if the app cannot import a schedule file?",
@@ -100,9 +100,9 @@ export const pageStrings = {
     "If your app can import rules only, create the rule in the browser and set up the schedule in the app. If Import is missing, check Google Play for an update.",
     "ルールのみ対応する場合はウェブでルールを作り、アプリでスケジュールを設定します。インポートメニューがなければGoogle Playで更新を確認してください。"
   ],
-  "결과를 규칙 생성기에서 검사하고, 깨알의": [
-    "Validate the result in the rule builder, then use",
-    "ルール作成ツールで結果を検証し、アプリの"
+  "결과를 ‘규칙 만들기’에서 검사하고, 깨알의": [
+    "Validate the result in Create rules, then use",
+    "「ルールを作成」で結果を検証し、アプリの"
   ],
   "에서 검토한 뒤 저장하세요.": [
     "to review and save it.",
@@ -133,10 +133,6 @@ export const pageStrings = {
   "사용 설명서": [
     "User guide",
     "使い方"
-  ],
-  "규칙 생성기": [
-    "Rule builder",
-    "ルール作成"
   ],
   "외부 AI 안내": [
     "External AI guide",
@@ -198,9 +194,9 @@ export const pageStrings = {
     "Try your settings with a sample notification, then copy the JSON.",
     "設定をサンプル通知で試し、JSONをコピーできます。"
   ],
-  "조건을 문장으로 정리하고 싶을 때 아래 지침을 외부 AI에 복사하세요. 실제 메시지 대신 예시 문구를 쓰고, 결과는 규칙 생성기에서 검사한 뒤 깨알에 가져오세요.": [
-    "Copy the instructions below to an external AI when you want to describe a rule in plain language. Use sample text in place of real messages, then check the result in the rule builder before importing it into KAEALert.",
-    "条件を文章で伝えたいときは、下の指示を外部AIにコピーします。実際のメッセージはサンプルに置き換え、ルール作成ツールで結果を確認してからアプリに取り込んでください。"
+  "조건을 문장으로 정리하고 싶을 때 아래 지침을 외부 AI에 복사하세요. 실제 메시지 대신 예시 문구를 쓰고, 결과는 ‘규칙 만들기’에서 검사한 뒤 깨알에 가져오세요.": [
+    "Copy the instructions below to an external AI when you want to describe a rule in plain language. Use sample text in place of real messages, then check the result in Create rules before importing it into KAEALert.",
+    "条件を文章で伝えたいときは、下の指示を外部AIにコピーします。実際のメッセージはサンプルに置き換え、「ルールを作成」で結果を確認してからアプリに取り込んでください。"
   ],
   "울리는 알람을 어떻게 멈추나요?": [
     "How do I stop a ringing alarm?",
@@ -344,9 +340,9 @@ export const pageStrings = {
     "See what KAEALert processes and how it stores and deletes information.",
     "KAEALertが処理する情報と、その保存・削除方法を確認できます。"
   ],
-  "깨알 규칙·일정 만들기": [
-    "Create rules and schedules — KAEALert",
-    "ルール・スケジュールを作成 — KAEALert"
+  "규칙 만들기 - 깨알": [
+    "Create rules - KAEALert",
+    "ルールを作成 - KAEALert"
   ],
   "규칙만 만들면 JSON v1입니다. 일정만 또는 규칙과 일정을 함께 만들면 JSON v2가 생성됩니다. JSON v2는 Google Play 비공개 테스트 깨알 Alpha 0.1.3 (6)에서 지원합니다.": [
     "A rule alone generates JSON v1. A schedule, with or without a rule, generates JSON v2. JSON v2 is supported from Google Play closed-test Alpha 0.1.3 (6).",

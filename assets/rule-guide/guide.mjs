@@ -17,7 +17,7 @@ const ui = {
   },
   en: {
     skip:'Skip to content', brand:'KAEALert', menu:'Main navigation', title:'Rule guide', language:'Language',
-    builder:'Build a rule', help:'User guide', faq:'FAQ', ai:'External AI guide', privacy:'Privacy',
+    builder:'Create rules', help:'User guide', faq:'FAQ', ai:'External AI guide', privacy:'Privacy',
     toc:'On this page', general:'General rules', advanced:'Advanced rules', topics:'Combining and evaluating conditions',
     setup:'Example setup', assumption:'When the alarm sounds in these examples', examples:'Sample notifications',
     match:'Condition check', result:'Final alarm', note:'Setup tip', alertTitle:'Title', body:'Body', empty:'(empty)',

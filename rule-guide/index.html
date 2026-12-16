@@ -7,6 +7,8 @@
   <title>깨알 규칙 사용 가이드</title>
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/rule-guide/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/rule-guide/favicon-32.png">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="../assets/rule-exchange/style.css">
   <link rel="stylesheet" href="../assets/redesign.css">
   <link rel="stylesheet" href="../assets/rule-guide/guide.css">
@@ -28,12 +30,22 @@
         <a href="../ai-guide/" data-ui="ai">외부 AI 안내</a>
         <a href="../privacy/" data-ui="privacy">개인정보</a>
       </nav>
-      <label class="language-control">
-        <span data-ui="language">언어</span>
-        <select id="site-language">
-          <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option>
-        </select>
-      </label>
+      <div class="site-preferences">
+        <label class="language-control">
+          <span data-ui="language">언어</span>
+          <select id="site-language">
+            <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option>
+          </select>
+        </label>
+        <label class="theme-control" hidden>
+          <span id="site-theme-label">테마</span>
+          <select id="site-theme">
+            <option value="system">시스템 설정 따름</option>
+            <option value="light">라이트</option>
+            <option value="dark">다크</option>
+          </select>
+        </label>
+      </div>
     </div>
   </header>
   <main id="main" class="shell rule-guide" tabindex="-1">

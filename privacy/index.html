@@ -5,37 +5,22 @@
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
   <title>깨알(KaeAlert) 개인정보처리방침</title>
-  <style>
-    :root {
-      color-scheme: light dark;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.65;
-    }
-    body {
-      margin: 0;
-      background: Canvas;
-      color: CanvasText;
-    }
-    main {
-      box-sizing: border-box;
-      width: min(100%, 52rem);
-      margin: 0 auto;
-      padding: 2rem 1.25rem 4rem;
-    }
-    h1 { line-height: 1.25; }
-    h2 { margin-top: 2.25rem; }
-    h3 { margin-top: 1.5rem; }
-    a { color: LinkText; overflow-wrap: anywhere; }
-    .effective-date { font-weight: 600; }
-    @media (max-width: 32rem) {
-      main { padding-top: 1.25rem; }
-      h1 { font-size: 1.75rem; }
-    }
-  </style>
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/privacy.css">
 </head>
 <body>
+<div class="privacy-theme">
+      <label class="theme-control" hidden>
+        <span id="site-theme-label">테마</span>
+        <select id="site-theme">
+          <option value="system">시스템 설정 따름</option>
+          <option value="light">라이트</option>
+          <option value="dark">다크</option>
+        </select>
+      </label>
+</div>
 <main>
   <h1>깨알(KaeAlert) 개인정보처리방침</h1>
 

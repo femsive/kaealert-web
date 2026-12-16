@@ -7,6 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'; connect-src 'none'">
   <title>깨알 AI 규칙·일정 생성 지침</title>
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="../assets/rule-exchange/style.css">
   <script type="module" src="../assets/rule-exchange/ai-guide.mjs"></script>
   <script type="module" src="../assets/rule-exchange/i18n.mjs"></script>
@@ -25,21 +27,31 @@
         <a href="../ai-guide/" aria-current="page">외부 AI 안내</a>
         <a href="../privacy/">개인정보</a>
       </nav>
-      <label class="language-control">
-        <span>언어</span>
-        <select id="site-language">
-          <option value="ko">한국어</option>
-          <option value="en">English</option>
-          <option value="ja">日本語</option>
-        </select>
-      </label>
+      <div class="site-preferences">
+        <label class="language-control">
+          <span>언어</span>
+          <select id="site-language">
+            <option value="ko">한국어</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+          </select>
+        </label>
+        <label class="theme-control" hidden>
+          <span id="site-theme-label">테마</span>
+          <select id="site-theme">
+            <option value="system">시스템 설정 따름</option>
+            <option value="light">라이트</option>
+            <option value="dark">다크</option>
+          </select>
+        </label>
+      </div>
     </div>
   </header>
   <main class="shell guide ai-guide">
     <div class="intro">
       <h1 data-guide-label="title">외부 AI 규칙·일정 생성 지침</h1>
       <p class="tool-purpose" data-guide-label="intro">실제 알림이나 개인정보 대신 합성 문구를 사용하고, 아래 지침을 외부 AI에 복사하세요.</p>
-      <p><span data-guide-label="review">생성 결과를 규칙 생성기에서 검사하고, 깨알의 JSON 가져오기 미리보기에서 확인한 뒤 저장하세요.</span>
+      <p><span data-guide-label="review">생성 결과를 ‘규칙 만들기’에서 검사하고, 깨알의 JSON 가져오기 미리보기에서 확인한 뒤 저장하세요.</span>
         <a href="../help/#import" data-guide-label="help">가져오기 도움말</a></p>
     </div>
     <div class="guide-stack">

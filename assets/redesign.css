@@ -1,25 +1,13 @@
-/* Violet surfaces and a single accent, shared by the site and the rule tool. */
-:root {
-  --accent: #624187;
-  --ink: #211929;
-  --muted: #575063;
-  --line: #ddd5e4;
-  --wash: #f5f1f7;
-  background: #fdfbfe;
-  color: var(--ink);
-}
 .shell { max-width: 1248px; padding-inline: clamp(18px,4vw,48px); }
-.top { background: #251d2f; color: white; }
+.top { background: var(--nav); color: var(--nav-text); }
 .top-content { min-height: 66px; gap: 6px 26px; }
 .wordmark { font-size: 24px; }
 .site-nav { gap: 2px 12px; }
 .site-nav a { padding: 10px 4px; border-radius: 0; border-bottom: 2px solid transparent; }
 .site-nav a[aria-current=page], .site-nav a:hover {
   background: transparent;
-  border-bottom-color: #d3baf6;
+  border-bottom-color: var(--nav-line);
 }
-.language-control { margin: 0 0 0 auto; }
-.language-control select { border-color: #c6b5d6; background: #382a46; color: white; }
 h1 { font-size: clamp(29px,3.5vw,45px); line-height: 1.18; }
 h2 { font-size: clamp(20px,2vw,25px); }
 h3 { font-size: 17px; }
@@ -34,8 +22,8 @@ p { line-height: 1.68; }
 .product-icon { display: block; border-radius: 14px; }
 .home-intro > p { font-size: 17px; max-width: 46ch; }
 .home-intro .home-note { line-height: 1.65; }
-.home-example { background: #2d2338; color: #fff; box-shadow: none; border-radius: 6px; }
-.home-example .hint { color: #e0d3f6; margin: 0 0 18px; }
+.home-example { background: var(--hero); color: var(--nav-text); box-shadow: none; border-radius: 6px; }
+.home-example .hint { color: var(--hero-note); margin: 0 0 18px; }
 .home-example dl div { grid-template-columns: minmax(72px,.54fr) 1.46fr; }
 .home-method { margin-top: 38px; padding-top: 23px; border-top: 1px solid var(--line); }
 .home-method ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px 32px; padding-inline-start: 22px; }
@@ -59,8 +47,7 @@ p { line-height: 1.68; }
 fieldset { background: var(--wash); border-radius: 5px; }
 :is(input:not([type=checkbox]), select, textarea) { border-radius: 5px; min-height: 41px; }
 button { border-radius: 5px; min-height: 41px; }
-button.secondary { background: #f0e9f5; color: #4b3268; }
-:focus-visible { outline-color: #8253b5; }
+:focus-visible { outline-color: var(--focus); }
 @media(max-width: 820px) {
   .layout, .guide-columns { grid-template-columns: minmax(0,1fr); }
   .guide-columns { gap: 20px; }
