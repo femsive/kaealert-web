@@ -1,4 +1,61 @@
 export const pageStrings = {
+  "만든 JSON을 복사해 깨알 앱의 ‘규칙 → JSON 가져오기’에 붙여넣으세요.": [
+    "Copy the JSON into Rules → Import JSON in the app.",
+    "作成したJSONをアプリの「ルール → JSON をインポート」に貼り付けます。"
+  ],
+  "고급 규칙·묶음 (미리보기)": [
+    "Advanced rules & bundles (preview)",
+    "高度なルール・一括作成（プレビュー）"
+  ],
+  "앱 패키지명 (필수)": [
+    "App package name (required)",
+    "アプリのパッケージ名（必須）"
+  ],
+  "시간대 (예: Asia/Seoul)": [
+    "Time zone (e.g. Asia/Seoul)",
+    "タイムゾーン（例：Asia/Seoul）"
+  ],
+  "예시 문구가 조건에 맞는지만 확인합니다. 실제 알림 수신이나 알람 재생은 시험하지 않습니다.": [
+    "Checks the sample against your conditions only. It does not test notification delivery or alarm playback.",
+    "例文が条件に合うかだけを確認します。通知の受信やアラームの再生はテストしません。"
+  ],
+  "앱에 가져올 JSON": [
+    "JSON to import",
+    "アプリに取り込むJSON"
+  ],
+  "알림에서 값 꺼내기 · 사건·대상 설정 (A/B 필수)": [
+    "Extract values and set the event or target (required for A/B)",
+    "通知から値を取り出す・イベントと対象の設定（A/B必須）"
+  ],
+  "일정이 필요합니다. 위에서 ‘일정 만들기’를 선택하거나 묶음에 추가한 일정을 고르세요.": [
+    "Select Create schedule above or choose a schedule already in the bundle. A schedule is required.",
+    "スケジュールは必須です。上で作成を選ぶか、追加済みのスケジュールを選びます。"
+  ],
+  "A의 사건 또는 B의 대상을 구별할 필드 이름": [
+    "Field identifying the event (A) or target (B)",
+    "イベント（A）または対象（B）を区別するフィールド名"
+  ],
+  "예를 들어 ‘주문=123’에서 123을 쓰려면 행 이름은 주문, 행 구분자는 = 로 두고 열 구분자는 비우세요. 필드를 추가한 뒤 같은 필드 이름을 아래에 입력하세요.": [
+    "For “Order=123”, set the row label to Order and separator to =. Leave the column separator empty. Add the field and use its name below.",
+    "「注文=123」なら行名は注文、区切りは =、列の区切りは空欄にします。追加したフィールド名を下に入力します。"
+  ],
+  "패턴 기호 사용법": [
+    "Pattern syntax",
+    "パターン記号の使い方"
+  ],
+  "결과로 이동": [
+    "Go to result",
+    "結果へ移動"
+  ],
+  "규칙 이름 (필수)": [
+    "Rule name (required)",
+    "ルール名（必須）"
+  ],
+  "일정 이름 (필수)": [
+    "Schedule name (required)",
+    "スケジュール名（必須）"
+  ],
+
 
   "깨알 홈에서 전체 감시와 앱별 감시 상태, 규칙 및 일정을 확인하는 화면": [
     "KAEALert Home showing overall monitoring, per-app monitoring, rules and schedules",

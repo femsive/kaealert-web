@@ -1,6 +1,6 @@
 import { messages } from './messages.mjs';
-import { pageStrings } from './page-strings.mjs';
-import { chooseLanguage, storageKey, translate, translateError } from './locale.mjs';
+import { pageStrings } from './page-strings.mjs?v=935089299d5e';
+import { chooseLanguage, storageKey, translate, translateError } from './locale.mjs?v=faf149394160';
 
 const originals = new WeakMap();
 const live = new WeakMap();

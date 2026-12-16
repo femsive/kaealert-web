@@ -1,5 +1,5 @@
 import { bindCopy } from './copy.mjs';
-import { currentLanguage } from './i18n.mjs';
+import { currentLanguage } from './i18n.mjs?v=2c4f0c45ff5a';
 import { examples, exampleText } from './ai-examples.mjs';
 import { getGuide, guideUi, guideExamples } from './ai-strings.mjs';
 

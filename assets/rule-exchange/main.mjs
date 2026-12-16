@@ -1,8 +1,8 @@
-import {numberEditor, bindExclusion} from './number-editor.mjs';
+import {numberEditor, bindExclusion} from './number-editor.mjs?v=eb6741aead38';
 import {selection,checkFields} from './mixed-exchange.mjs';
 import { ExchangeError, MAX_CONDITIONS, parseExchange, testRule } from './exchange.mjs';
-import { errorText, localize, t, translateTree } from './i18n.mjs';
-import { bindMixed } from './mixed-form.mjs';
+import { errorText, localize, t, translateTree } from './i18n.mjs?v=2c4f0c45ff5a';
+import { bindMixed } from './mixed-form.mjs?v=4cc8fe217596';
 import { bindCopy } from './copy.mjs';
 import { MAX_INTERVALS, WEEKDAYS } from './schedule-exchange.mjs';
 
@@ -12,6 +12,7 @@ const trialForm = byId('trial-form');
 const conditions = byId('conditions');
 const output = byId('output');
 const copy = byId('copy');
+const resultLink = byId('result-link');
 const ruleMode = byId('create-rule');
 const scheduleMode = byId('create-schedule');
 const scheduleType = byId('schedule-type');
@@ -38,6 +39,7 @@ function invalidate() {
   revision++;
   output.value = '';
   copy.disabled = true;
+  if (resultLink) resultLink.hidden = true;
   show('copy-status');
   show('compatibility-status');
   show('form-status');
@@ -132,10 +134,11 @@ function applyRule(rule) {
 }
 
 function renderJson(text) {
+  const result = JSON.parse(text);
   output.value = text;
   copy.disabled = false;
   show('copy-status');
-  const result = JSON.parse(text);
+  if (resultLink) resultLink.hidden = false;
   if (result.formatVersion === 6 || result.formatVersion === 4) {
     show('compatibility-status', '깨알에서 가져오기 미리보기를 확인하세요. 고급 묶음의 새 항목은 꺼진 상태로 저장됩니다.');
     return;
@@ -151,6 +154,17 @@ function renderJson(text) {
   show('compatibility-status', () => t(compatibility) + (schedule?.recurrence ? ' ' + t('반복 일정 추가에는 Pro가 필요합니다.') : ''));
 }
 
+// Keep a secondary action beside Generate only when its input section is last.
+const generate = byId('generate-json');
+const conditionButton = byId('add-condition');
+const intervalButton = byId('add-interval');
+const conditionHome = conditionButton.parentElement;
+const intervalHome = intervalButton.parentElement;
+function positionAction(button, home, last) {
+  const parent = last ? generate.parentElement : home;
+  if (button.parentElement !== parent) parent.insertBefore(button, last ? generate : null);
+}
+
 function syncModes() {
   byId('rule-editor').hidden = !ruleMode.checked;
   byId('trial-editor').hidden = !ruleMode.checked;
@@ -160,6 +174,9 @@ function syncModes() {
   if (mixed.active()) byId('generate-json').disabled = false;
   else if (noneSelected) show('form-status', '규칙 또는 일정을 선택하세요.');
   mixed.sync();
+  positionAction(conditionButton, conditionHome, ruleMode.checked && !scheduleMode.checked && !mixed.active());
+  positionAction(intervalButton, intervalHome, scheduleMode.checked && scheduleType.value === 'EXPLICIT' && !mixed.active());
+  byId('mixed-add').hidden = !mixed.active();
 }
 
 function syncScheduleType() {

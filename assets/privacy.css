@@ -22,17 +22,3 @@ a { color: var(--accent); overflow-wrap: anywhere; }
   main { padding-top: 1.25rem; }
   h1 { font-size: 1.75rem; }
 }
-.privacy-theme {
-  box-sizing: border-box;
-  width: min(100%, 52rem);
-  margin-inline: auto;
-  padding: 1rem 1.25rem 0;
-  display: flex;
-  justify-content: flex-end;
-}
-.privacy-theme .theme-control select {
-  background: var(--field);
-  color: var(--ink);
-  border-color: var(--border);
-}
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }

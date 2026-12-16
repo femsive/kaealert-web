@@ -1,0 +1,66 @@
+/* Shared typography and sticky controls. */
+html { scroll-padding-top: calc(var(--bar-height, 60px) + 10px); overflow-wrap: anywhere; }
+:lang(ko) { word-break: keep-all; }
+:lang(ja) { word-break: normal; line-break: strict; }
+:lang(en) { word-break: normal; }
+.home-intro h1:not(:lang(ko)) { word-break: normal; }
+:is(h1,h2,h3,summary,button) { text-wrap: balance; }
+:is(input,select,textarea,button) { max-inline-size: 100%; min-inline-size: 0; }
+button { white-space: normal; overflow-wrap: anywhere; }
+pre, code, textarea.code { word-break: normal; white-space: pre-wrap; overflow-wrap: anywhere; }
+.top, .privacy-theme { position: sticky; top: 0; z-index: 20; }
+.privacy-theme { display: flex; justify-content: end; padding: 4px max(12px, (100% - 50rem)/2); background: var(--page); border-bottom: 1px solid var(--line); }
+.top-content { gap: 6px 16px; padding-block: 5px; }
+.site-preferences { margin-inline-start: auto; display: flex; align-items: center; gap: 2px; position: relative; }
+.site-preferences button, .privacy-theme button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  padding: 0; margin: 0; min-width: 44px; min-height: 44px; border: none;
+  border-radius: 8px; font: inherit; cursor: pointer; background: transparent; color: inherit;
+}
+.site-preferences button:hover, .privacy-theme button:hover, .site-preferences button[aria-expanded=true] {
+  background: color-mix(in srgb, currentColor 13%, transparent); filter: none;
+}
+.site-preferences svg, .privacy-theme svg { width: 24px; height: 24px; flex: none; }
+:is(#language-toggle,#languages) svg { width: 27px; height: 18px; border-radius: 2px; box-shadow: 0 0 0 1px #8887; }
+#languages {
+  position: absolute; inset: calc(100% + 6px) 0 auto auto; padding: 6px;
+  width: min(14rem, 90vw); max-height: 72vh; overflow: auto;
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  box-shadow: 0 6px 24px #140b302b; border-radius: 12px;
+}
+#languages button { width: 100%; justify-content: start; text-align: start; padding: 6px 12px; }
+#languages button[aria-pressed=true] { background: var(--accent-soft); color: var(--on-accent-soft); }
+#languages button[aria-pressed=true]::after { content: '✓'; margin-left: auto; }
+.top :focus-visible { outline-color: var(--nav-line); }
+#languages button:focus-visible { outline-color: var(--focus); }
+#nav-toggle { display: none; }
+.guide-toc { top: calc(var(--bar-height, 60px) + 16px); max-height: calc(100dvh - var(--bar-height, 60px) - 32px); overflow: auto; }
+.skip:focus { z-index: 30; }
+.actions { flex-wrap: wrap; align-items: center; }
+.actions > :is(button, .status) { margin-block: 0; }
+.actions .status:empty { display: none; }
+#rule-form > .actions > .status:not(:empty) { flex-basis: 100%; }
+#trial-status { flex: 1 1 9rem; }
+#mixed-list:empty { margin: 0; }
+@media (max-width: 62em) {
+  .top-content { min-height: 54px; padding-block: 4px; gap: 4px; }
+  .top .wordmark { font-size: 20px; }
+  .top .brand img { width: 28px; height: 28px; }
+  #nav-toggle { display: inline-flex; }
+  .top:has(#nav-toggle) .site-nav {
+    display: none; position: absolute; top: 100%; inset-inline: 0; background: var(--nav);
+    max-height: 70dvh; overflow: auto; padding: 8px 16px 14px; gap: 4px 16px;
+  }
+  .top:has(#nav-toggle) .site-nav.expanded { display: flex; }
+  .top .site-nav a { display: flex; align-items: center; min-height: 44px; padding: 6px; font-size: 1rem; }
+}
+@media (max-width: 480px) {
+  .top-content { padding-inline: 10px; }
+  .actions { column-gap: 6px; }
+  .actions button { padding-inline: 10px; }
+}
+.actions button { min-height: 44px; }
+.rg-window { container-type: inline-size; }
+@container (max-width: 15em) {
+  .rg-window-track { grid-template-columns: minmax(0,1fr); text-align: center; }
+}

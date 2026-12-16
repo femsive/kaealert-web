@@ -1,5 +1,5 @@
 import {compare, operators, validNumber} from './numeric.mjs';
-import {currentLanguage, localize} from './i18n.mjs';
+import {currentLanguage, localize} from './i18n.mjs?v=2c4f0c45ff5a';
 import {ExchangeError} from './exchange.mjs';
 import {checkFields} from './mixed-exchange.mjs';
 

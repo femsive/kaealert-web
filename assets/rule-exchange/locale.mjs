@@ -1,4 +1,4 @@
-import { pageStrings } from './page-strings.mjs';
+import { pageStrings } from './page-strings.mjs?v=935089299d5e';
 import { messages } from './messages.mjs';
 
 export const languages = { ko: '한국어', en: 'English', ja: '日本語' };

@@ -7,13 +7,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'; connect-src 'none'">
   <title>깨알 도움말과 FAQ</title>
-  <script src="../assets/theme.js"></script>
-  <link rel="stylesheet" href="../assets/theme.css">
+  <script src="../assets/theme.js?v=1b27ad7aa839"></script>
+  <link rel="stylesheet" href="../assets/theme.css?v=7128bb738054">
   <link rel="stylesheet" href="../assets/rule-exchange/style.css">
-  <script type="module" src="../assets/rule-exchange/i18n.mjs"></script>
+  <script type="module" src="../assets/rule-exchange/i18n.mjs?v=2c4f0c45ff5a"></script>
   <link rel="stylesheet" href="../assets/redesign.css">
-  <script type="module" src="../assets/rule-guide/links.mjs"></script>
+  <script type="module" src="../assets/rule-guide/links.mjs?v=6a171894bda7"></script>
   <link rel="stylesheet" href="../assets/typography.css">
+  <link rel="stylesheet" href="../assets/navigation.css?v=5c6178f21a0f">
 </head>
 <body>
   <header class="top">
@@ -27,22 +28,11 @@
         <a href="../privacy/">개인정보</a>
       </nav>
       <div class="site-preferences">
-        <label class="language-control">
-          <span>언어</span>
-          <select id="site-language">
+        <select id="site-language" hidden>
             <option value="ko">한국어</option>
             <option value="en">English</option>
             <option value="ja">日本語</option>
           </select>
-        </label>
-        <label class="theme-control" hidden>
-          <span id="site-theme-label">테마</span>
-          <select id="site-theme">
-            <option value="system">시스템 설정 따름</option>
-            <option value="light">라이트</option>
-            <option value="dark">다크</option>
-          </select>
-        </label>
       </div>
     </div>
   </header>

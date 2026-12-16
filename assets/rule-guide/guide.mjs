@@ -1,4 +1,4 @@
-import {currentLanguage} from '../rule-exchange/i18n.mjs';
+import {currentLanguage} from '../rule-exchange/i18n.mjs?v=2c4f0c45ff5a';
 import {general, advanced, screens} from './content.mjs';
 import {additionalScreens} from './settings-screens.mjs';
 import {renderNotice} from './notifications.mjs';

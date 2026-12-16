@@ -7,14 +7,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'; connect-src 'none'">
   <title>규칙 만들기 - 깨알</title>
-  <script src="../assets/theme.js"></script>
-  <link rel="stylesheet" href="../assets/theme.css">
-  <link rel="stylesheet" href="../assets/rule-exchange/style.css">
-  <script type="module" src="../assets/rule-exchange/main.mjs"></script>
-  <script type="module" src="../assets/rule-exchange/i18n.mjs"></script>
-  <link rel="stylesheet" href="../assets/redesign.css">
-  <script type="module" src="../assets/rule-guide/links.mjs"></script>
+  <script src="../assets/theme.js?v=1b27ad7aa839"></script>
+  <link rel="stylesheet" href="../assets/theme.css?v=7128bb738054">
+  <link rel="stylesheet" href="../assets/rule-exchange/style.css?v=f748484b60">
+  <script type="module" src="../assets/rule-exchange/main.mjs?v=04ffdd6408ae"></script>
+  <script type="module" src="../assets/rule-exchange/i18n.mjs?v=2c4f0c45ff5a"></script>
+  <link rel="stylesheet" href="../assets/redesign.css?v=615b807638">
+  <script type="module" src="../assets/rule-guide/links.mjs?v=6a171894bda7"></script>
   <link rel="stylesheet" href="../assets/typography.css">
+  <link rel="stylesheet" href="../assets/rule-exchange/editor.css?v=5113e8042567">
+  <link rel="stylesheet" href="../assets/navigation.css?v=5c6178f21a0f">
 </head>
 <body>
   <header class="top">
@@ -28,45 +30,33 @@
         <a href="../privacy/">개인정보</a>
       </nav>
       <div class="site-preferences">
-        <label class="language-control">
-          <span>언어</span>
-          <select id="site-language">
+        <select id="site-language" hidden>
             <option value="ko">한국어</option>
             <option value="en">English</option>
             <option value="ja">日本語</option>
           </select>
-        </label>
-        <label class="theme-control" hidden>
-          <span id="site-theme-label">테마</span>
-          <select id="site-theme">
-            <option value="system">시스템 설정 따름</option>
-            <option value="light">라이트</option>
-            <option value="dark">다크</option>
-          </select>
-        </label>
       </div>
     </div>
   </header>
   <main class="shell">
     <div class="intro">
       <h1>알림 규칙·일정 만들기</h1>
-      <p class="tool-purpose">입력 내용을 예시 알림으로 시험한 뒤 JSON을 복사할 수 있습니다.</p>
-      <p class="hint">규칙만 만들거나, 일정을 추가해 규칙이 적용되는 시간을 정하세요. <a href="../help/#web">사용 방법과 호환성</a></p>
-      <p class="hint"><a href="../rule-guide/" data-rule-guide-link>규칙 사용 가이드</a></p>
+      <p class="tool-purpose">만든 JSON을 복사해 깨알 앱의 ‘규칙 → JSON 가져오기’에 붙여넣으세요.</p>
+      <p class="help-row hint"><a href="../help/#web">사용 방법과 호환성</a> <a href="../rule-guide/" data-rule-guide-link>규칙 사용 가이드</a></p>
     </div>
     <noscript>이 도구를 사용하려면 JavaScript가 필요합니다.</noscript>
     <div class="layout">
       <form id="rule-form" class="card editor" novalidate>
         <fieldset id="creation-modes" class="fields" hidden>
           <legend>만들 항목</legend>
-          <label class="check"><input id="use-mixed" type="checkbox"> 고급 규칙·여러 항목 묶음 (미리보기)</label>
+          <label class="check"><input id="use-mixed" type="checkbox"> 고급 규칙·묶음 (미리보기)</label>
           <label class="check"><input id="create-rule" type="checkbox" checked> 규칙 만들기</label>
           <label class="check"><input id="create-schedule" type="checkbox"> 일정 만들기</label>
         </fieldset>
         <section id="rule-editor" aria-labelledby="rule-heading">
           <h2 id="rule-heading">규칙 설정</h2>
-          <label for="rule-name">규칙 이름</label>
-          <input id="rule-name" placeholder="예: 배송" autocomplete="off">
+          <label for="rule-name">규칙 이름 (필수)</label>
+          <input id="rule-name" aria-required="true" placeholder="예: 배송" autocomplete="off">
           <div class="fields">
             <div>
               <label for="rule-scope">대상 범위</label>
@@ -78,8 +68,8 @@
             </div>
           </div>
           <div id="package-field" hidden>
-            <label for="rule-package">대상 패키지</label>
-            <input id="rule-package" placeholder="com.example.app" autocomplete="off" spellcheck="false">
+            <label for="rule-package">앱 패키지명 (필수)</label>
+            <input id="rule-package" aria-required="true" placeholder="com.example.app" autocomplete="off" spellcheck="false">
           </div>
           <input id="rule-enabled" type="checkbox" hidden disabled>
           <div id="mixed-rule-options" class="section-divider" hidden>
@@ -96,7 +86,7 @@
               <p class="hint">대상 범위에서 앱별 규칙을 선택하세요. 고급 규칙에서 알람을 막지 않았다면 일반 규칙과 앱의 기본 동작 등이 울릴지 결정합니다.</p>
               <div id="mixed-first" hidden>
                 <label>알람을 울리지 않을 서로 다른 사건 수 (0~100) <input id="mixed-count" inputmode="numeric" value="2"></label>
-                <p class="hint">일정이 필요합니다. 아래 일정 만들기를 함께 선택하면 새 일정에 연결합니다.</p>
+                <p class="hint">일정이 필요합니다. 위에서 ‘일정 만들기’를 선택하거나 묶음에 추가한 일정을 고르세요.</p>
 
 
               </div>
@@ -116,18 +106,20 @@
               <h3>일치 조건</h3>
               <span id="condition-count" class="hint"></span>
             </div>
-            <label for="rule-match">조건 조합</label>
-            <select id="rule-match"><option value="ALL">모든 조건</option><option value="ANY">조건 중 하나</option></select>
+            <div class="match-row">
+              <label for="rule-match">조건 조합</label>
+              <select id="rule-match"><option value="ALL">모든 조건</option><option value="ANY">조건 중 하나</option></select>
+            </div>
             <div id="conditions"></div>
             <button type="button" class="secondary" id="add-condition">조건 추가</button>
           </div>
         </section>
         <section id="schedule-editor" class="section-divider" aria-labelledby="schedule-heading" hidden>
           <h2 id="schedule-heading">일정 설정</h2>
-          <label for="schedule-name">일정 이름</label>
-          <input id="schedule-name" maxlength="80" autocomplete="off">
+          <label for="schedule-name">일정 이름 (필수)</label>
+          <input id="schedule-name" aria-required="true" maxlength="80" autocomplete="off">
           <div class="fields">
-            <label>시간대 ID <input id="schedule-zone" value="Asia/Seoul" list="schedule-zones" spellcheck="false"></label>
+            <label>시간대 (예: Asia/Seoul) <input id="schedule-zone" value="Asia/Seoul" list="schedule-zones" spellcheck="false"></label>
             <datalist id="schedule-zones"></datalist>
             <label>일정 유형
               <select id="schedule-type">
@@ -172,57 +164,66 @@
         </section>
         <section id="mixed-controls" class="section-divider" hidden>
           <p id="bundle-note" class="hint"></p>
-          <button id="mixed-add" type="button" class="secondary">입력한 항목을 묶음에 추가</button>
-          <details id="advanced-v4">
-            <summary>고급 행 추출</summary>
 
-            <label for="v4-ref">필드 이름</label><input id="v4-ref" value="device">
-            <label for="v4-input">입력</label><select id="v4-input"><option>BODY</option><option>TITLE</option></select>
-            <label for="v4-label">행 이름</label><input id="v4-label" value="Device">
-            <label for="v4-separator">행 구분자</label><input id="v4-separator" value="=">
-            <label for="v4-piece">열 구분자 (선택)</label><input id="v4-piece" value="|">
-            <label for="v4-index">열 위치 (0부터)</label><input id="v4-index" value="1" type="number" min="0" max="127">
+          <details id="advanced-v4">
+            <summary>알림에서 값 꺼내기 · 사건·대상 설정 (A/B 필수)</summary>
+
+            <p class="hint">예를 들어 ‘주문=123’에서 123을 쓰려면 행 이름은 주문, 행 구분자는 = 로 두고 열 구분자는 비우세요. 필드를 추가한 뒤 같은 필드 이름을 아래에 입력하세요.</p>
+            <div class="pair">
+              <div><label for="v4-ref">필드 이름</label><input id="v4-ref" value="device"></div>
+              <div><label for="v4-input">입력</label><select id="v4-input"><option>BODY</option><option>TITLE</option></select></div>
+            </div>
+            <div class="pair">
+              <div><label for="v4-label">행 이름</label><input id="v4-label" value="Device"></div>
+              <div><label for="v4-separator">행 구분자</label><input id="v4-separator" value="="></div>
+            </div>
+            <div class="pair">
+              <div><label for="v4-piece">열 구분자 (선택)</label><input id="v4-piece" value="|"></div>
+              <div><label for="v4-index">열 위치 (0부터)</label><input id="v4-index" value="1" type="number" min="0" max="127"></div>
+            </div>
             <button type="button" class="secondary" id="v4-add-field">필드 목록에 추가</button>
             <label for="v4-fields">추출할 필드 목록</label>
             <textarea id="v4-fields" rows="4" spellcheck="false">[]</textarea>
             <label for="v4-conditions">이 항목의 조건 목록 (비우면 위 조건 사용)</label>
-            <p>TEXT_PATTERN은 한 필드 안에서 ASCII 대소문자를 구분하지 않습니다. |는 대안, &amp;는 같은 필드의 필수 조건, ~는 공백 0개 이상, *와 **는 한 줄과 여러 줄, #·#+·#3은 각각 숫자 1개·1개 이상·1~3개입니다. 특수문자는 역슬래시로 이스케이프합니다. NOT_TEXT_PATTERN은 값이 있을 때만 불일치를 검사합니다.</p>
+            <details><summary>패턴 기호 사용법</summary><p>TEXT_PATTERN은 한 필드 안에서 ASCII 대소문자를 구분하지 않습니다. |는 대안, &amp;는 같은 필드의 필수 조건, ~는 공백 0개 이상, *와 **는 한 줄과 여러 줄, #·#+·#3은 각각 숫자 1개·1개 이상·1~3개입니다. 특수문자는 역슬래시로 이스케이프합니다. NOT_TEXT_PATTERN은 값이 있을 때만 불일치를 검사합니다.</p></details>
             <textarea id="v4-conditions" rows="2" spellcheck="false" placeholder='[{"fieldRef":"device","op":"EQUALS","value":"Q-7"}]'></textarea>
             <label for="v4-phase">일반 규칙 적용 시점</label>
             <select id="v4-phase"><option value="ORDINARY">횟수·대기 확인 뒤</option><option value="PRE_STATE">횟수·대기 확인 앞</option></select>
-            <label for="v4-key">고유 사건 또는 대상 필드 이름</label><input id="v4-key" value="device">
+            <label for="v4-key">A의 사건 또는 B의 대상을 구별할 필드 이름</label><input id="v4-key" value="device">
             <label for="v4-group">집계 그룹 필드 이름 (선택)</label><input id="v4-group">
           </details>
           <ul id="mixed-list" aria-label="묶음에 추가한 항목"></ul>
         </section>
         <div class="actions">
+          <button id="mixed-add" type="button" class="secondary">입력한 항목을 묶음에 추가</button>
           <button id="generate-json" type="submit">JSON 만들기</button>
+          <a hidden id="result-link" href="#exchange-heading">결과로 이동</a>
           <span id="form-status" class="status" role="status"></span>
         </div>
       </form>
       <div class="stack">
         <section id="trial-editor" class="card" aria-labelledby="trial-heading">
           <h2 id="trial-heading">예시 알림 시험</h2>
-          <p class="hint">예시 알림을 입력하면 웹에서 조건에 맞는지 확인할 수 있습니다. 실제 Android 알림 수신이나 알람 재생은 이 화면에서 시험하지 않습니다.</p>
+          <p class="hint">예시 문구가 조건에 맞는지만 확인합니다. 실제 알림 수신이나 알람 재생은 시험하지 않습니다.</p>
           <form id="trial-form" novalidate>
             <div id="sample-package-field" hidden>
               <label for="sample-package">시험 패키지</label>
               <input id="sample-package" autocomplete="off" spellcheck="false">
             </div>
-            <label for="sample-title">시험 제목</label>
+            <div class="heading-line"><label for="sample-title">시험 제목</label><label class="check small"><input id="title-missing" type="checkbox"> 제목 누락</label></div>
             <textarea id="sample-title" rows="1" placeholder="예: 배송" spellcheck="false"></textarea>
-            <label class="check small"><input id="title-missing" type="checkbox"> 제목 누락</label>
-            <label for="sample-body">시험 본문</label>
+
+            <div class="heading-line"><label for="sample-body">시험 본문</label><label class="check small"><input id="body-missing" type="checkbox"> 본문 누락</label></div>
             <textarea id="sample-body" rows="2" placeholder="예: 배송 완료" spellcheck="false"></textarea>
-            <label class="check small"><input id="body-missing" type="checkbox"> 본문 누락</label>
+
             <label class="check small"><input id="sample-escaped" type="checkbox"> 시험 입력을 JSON 문자열로 해석</label>
-            <div class="actions"><button type="submit" class="secondary">일치 시험</button></div>
-            <div id="trial-status" class="status" role="status"></div>
+            <div class="actions"><button type="submit" class="secondary">일치 시험</button>
+            <div id="trial-status" class="status" role="status"></div></div>
           </form>
         </section>
         <section class="card" aria-labelledby="exchange-heading">
           <div class="heading-line">
-            <h2 id="exchange-heading">교환 JSON</h2>
+            <h2 id="exchange-heading" tabindex="-1">앱에 가져올 JSON</h2>
             <button id="copy" type="button" class="secondary" disabled>전체 복사</button>
           </div>
           <label for="output">생성 결과</label>
@@ -233,8 +234,10 @@
             <summary>JSON 검사 및 기존 단일 규칙 불러오기</summary>
             <label for="json-input">JSON 붙여넣기</label>
             <textarea id="json-input" class="code" rows="4" spellcheck="false"></textarea>
-          <button id="validate-document" type="button" class="secondary">JSON 검사</button>
+          <div class="actions">
+              <button id="validate-document" type="button" class="secondary">JSON 검사</button>
             <button id="load" type="button" class="secondary">검사하고 불러오기</button>
+            </div>
             <div id="load-status" class="status" role="status"></div>
           </details>
         </section>

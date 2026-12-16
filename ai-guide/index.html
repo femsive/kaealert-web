@@ -7,14 +7,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'; connect-src 'none'">
   <title>깨알 AI 규칙·일정 생성 지침</title>
-  <script src="../assets/theme.js"></script>
-  <link rel="stylesheet" href="../assets/theme.css">
-  <link rel="stylesheet" href="../assets/rule-exchange/style.css">
-  <script type="module" src="../assets/rule-exchange/ai-guide.mjs"></script>
-  <script type="module" src="../assets/rule-exchange/i18n.mjs"></script>
-  <link rel="stylesheet" href="../assets/redesign.css">
+  <script src="../assets/theme.js?v=1b27ad7aa839"></script>
+  <link rel="stylesheet" href="../assets/theme.css?v=7128bb738054">
+  <link rel="stylesheet" href="../assets/rule-exchange/style.css?v=f748484b60">
+  <script type="module" src="../assets/rule-exchange/ai-guide.mjs?v=4b8ee4c774cd"></script>
+  <script type="module" src="../assets/rule-exchange/i18n.mjs?v=2c4f0c45ff5a"></script>
+  <link rel="stylesheet" href="../assets/redesign.css?v=615b807638">
   <link rel="stylesheet" href="../assets/typography.css">
-  <link rel="stylesheet" href="../assets/rule-exchange/ai-guide.css">
+  <link rel="stylesheet" href="../assets/rule-exchange/ai-guide.css?v=cb853f78af">
+  <link rel="stylesheet" href="../assets/navigation.css?v=5c6178f21a0f">
 </head>
 <body>
   <header class="top">
@@ -28,22 +29,11 @@
         <a href="../privacy/">개인정보</a>
       </nav>
       <div class="site-preferences">
-        <label class="language-control">
-          <span>언어</span>
-          <select id="site-language">
+        <select id="site-language" hidden>
             <option value="ko">한국어</option>
             <option value="en">English</option>
             <option value="ja">日本語</option>
           </select>
-        </label>
-        <label class="theme-control" hidden>
-          <span id="site-theme-label">테마</span>
-          <select id="site-theme">
-            <option value="system">시스템 설정 따름</option>
-            <option value="light">라이트</option>
-            <option value="dark">다크</option>
-          </select>
-        </label>
       </div>
     </div>
   </header>

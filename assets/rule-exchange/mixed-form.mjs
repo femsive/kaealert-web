@@ -1,4 +1,4 @@
-import { localize, t } from './i18n.mjs';
+import { localize, t } from './i18n.mjs?v=2c4f0c45ff5a';
 import { decodeExchange, ExchangeError } from './exchange.mjs';
 import { BUNDLE_LIMITS, checkFields, parseRuleDocument, serializeBundle } from './mixed-exchange.mjs';
 
