@@ -1,0 +1,32 @@
+main[data-user-text] {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.65;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+}
+main {
+  box-sizing: border-box;
+  width: min(100%, 52rem);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+h1 { line-height: 1.25; }
+h2 { margin-top: 2.25rem; }
+h3 { margin-top: 1.5rem; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+.effective-date { font-weight: 600; }
+@media (max-width: 32rem) {
+  main { padding-top: 1.25rem; }
+  h1 { font-size: 1.75rem; }
+}
+
+/* Keep the policy text layout while the header uses the shared UI stylesheet. */
+main[data-user-text] :is(h1,h2,h3,p) { letter-spacing: normal; }
+main[data-user-text] h1 { font-weight: 700; line-height: 1.25; margin-block: .67em; }
+main[data-user-text] h2 { font-weight: 700; line-height: inherit; margin-bottom: .83em; }
+main[data-user-text] h3 { font-weight: 700; line-height: inherit; margin-bottom: 1em; }
+main[data-user-text] p { margin-block: 1em; }
+main[data-user-text] .effective-date { font-weight: 600; }

@@ -7,26 +7,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'; connect-src 'none'">
   <title>깨알 AI 규칙·일정 생성 지침</title>
-  <script src="../assets/theme.js?v=1b27ad7aa839"></script>
+  <script src="../assets/theme-54.js?v=d91108aa9eed"></script>
   <link rel="stylesheet" href="../assets/theme.css?v=7128bb738054">
   <link rel="stylesheet" href="../assets/rule-exchange/style.css?v=f748484b60">
-  <script type="module" src="../assets/rule-exchange/ai-guide.mjs?v=4b8ee4c774cd"></script>
+  <script type="module" src="../assets/rule-exchange/ai-guide-55.mjs?v=fb4c52528eb1"></script>
   <script type="module" src="../assets/rule-exchange/i18n.mjs?v=2c4f0c45ff5a"></script>
   <link rel="stylesheet" href="../assets/redesign.css?v=615b807638">
   <link rel="stylesheet" href="../assets/typography.css">
   <link rel="stylesheet" href="../assets/rule-exchange/ai-guide.css?v=cb853f78af">
   <link rel="stylesheet" href="../assets/navigation.css?v=5c6178f21a0f">
+  <link rel="stylesheet" href="../assets/examples.css?v=f5750938d4a6">
+  <script type="module" src="../assets/examples.mjs?v=78de1adcb845"></script>
 </head>
 <body>
   <header class="top">
     <div class="shell top-content">
       <a class="wordmark" href="../">깨알</a>
       <nav class="site-nav" aria-label="주 메뉴">
-        <a href="../rules/">규칙 만들기</a>
-        <a href="../help/">사용 설명서</a>
-        <a href="../help/#faq">FAQ</a>
-        <a href="../ai-guide/" aria-current="page">외부 AI 안내</a>
-        <a href="../privacy/">개인정보</a>
+        <a href="../rules/?v=224e851f45f6">규칙 만들기</a>
+        <a href="../help/?v=224e851f45f6">사용 설명서</a>
+        <a href="../help/?v=224e851f45f6#faq">FAQ</a>
+        <a href="../ai-guide/?v=224e851f45f6" aria-current="page">외부 AI 안내</a>
+        <a href="../privacy/?v=224e851f45f6">개인정보</a>
       </nav>
       <div class="site-preferences">
         <select id="site-language" hidden>
@@ -42,7 +44,7 @@
       <h1 data-guide-label="title">외부 AI 규칙·일정 생성 지침</h1>
       <p class="tool-purpose" data-guide-label="intro">실제 알림이나 개인정보 대신 합성 문구를 사용하고, 아래 지침을 외부 AI에 복사하세요.</p>
       <p><span data-guide-label="review">생성 결과를 ‘규칙 만들기’에서 검사하고, 깨알의 JSON 가져오기 미리보기에서 확인한 뒤 저장하세요.</span>
-        <a href="../help/#import" data-guide-label="help">가져오기 도움말</a></p>
+        <a href="../help/?v=224e851f45f6#import" data-guide-label="help">가져오기 도움말</a></p>
     </div>
     <div class="guide-stack">
       <section class="card" aria-labelledby="guide-heading">
@@ -53,11 +55,8 @@
         <textarea id="ai-instructions" class="code guide-source" rows="14" readonly spellcheck="false" aria-labelledby="guide-heading"></textarea>
         <div id="guide-copy-status" class="status" role="status"></div>
       </section>
-      <section class="card" aria-labelledby="examples">
-        <h2 id="examples" data-guide-label="exampleHeading">합성 예제</h2>
-        <p class="hint" data-guide-label="exampleNotice">예제는 기본 OFF입니다. 저장하려면 필요한 권한과 실제 설치·등록 패키지를 확인하세요.</p>
-        <div class="faq" id="ai-examples"></div>
-        <template id="ai-example-template"><details><summary></summary><p class="hint"></p><pre tabindex="0"><code></code></pre></details></template>
+      <section class="card" id="examples" aria-labelledby="example-pickup">
+        <div data-user-text data-examples="pickup"></div>
       </section>
       <section class="card">
         <p data-guide-label="safety">일반 숫자 범위를 부분 일치로 근사하면 중요한 알림이 억제될 수 있습니다. 값의 형식과 의미를 확인하세요.</p>

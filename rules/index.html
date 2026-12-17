@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'; connect-src 'none'">
   <title>규칙 만들기 - 깨알</title>
-  <script src="../assets/theme.js?v=1b27ad7aa839"></script>
+  <script src="../assets/theme-54.js?v=d91108aa9eed"></script>
   <link rel="stylesheet" href="../assets/theme.css?v=7128bb738054">
   <link rel="stylesheet" href="../assets/rule-exchange/style.css?v=f748484b60">
   <script type="module" src="../assets/rule-exchange/main.mjs?v=04ffdd6408ae"></script>
@@ -17,17 +17,19 @@
   <link rel="stylesheet" href="../assets/typography.css">
   <link rel="stylesheet" href="../assets/rule-exchange/editor.css?v=5113e8042567">
   <link rel="stylesheet" href="../assets/navigation.css?v=5c6178f21a0f">
+  <link rel="stylesheet" href="../assets/examples.css?v=f5750938d4a6">
+  <script type="module" src="../assets/examples.mjs?v=78de1adcb845"></script>
 </head>
 <body>
   <header class="top">
     <div class="shell top-content">
       <a class="wordmark" href="../">깨알</a>
       <nav class="site-nav" aria-label="주 메뉴">
-        <a href="../rules/" aria-current="page">규칙 만들기</a>
-        <a href="../help/">사용 설명서</a>
-        <a href="../help/#faq">FAQ</a>
-        <a href="../ai-guide/">외부 AI 안내</a>
-        <a href="../privacy/">개인정보</a>
+        <a href="../rules/?v=224e851f45f6" aria-current="page">규칙 만들기</a>
+        <a href="../help/?v=224e851f45f6">사용 설명서</a>
+        <a href="../help/?v=224e851f45f6#faq">FAQ</a>
+        <a href="../ai-guide/?v=224e851f45f6">외부 AI 안내</a>
+        <a href="../privacy/?v=224e851f45f6">개인정보</a>
       </nav>
       <div class="site-preferences">
         <select id="site-language" hidden>
@@ -42,7 +44,7 @@
     <div class="intro">
       <h1>알림 규칙·일정 만들기</h1>
       <p class="tool-purpose">만든 JSON을 복사해 깨알 앱의 ‘규칙 → JSON 가져오기’에 붙여넣으세요.</p>
-      <p class="help-row hint"><a href="../help/#web">사용 방법과 호환성</a> <a href="../rule-guide/" data-rule-guide-link>규칙 사용 가이드</a></p>
+      <p class="help-row hint"><a href="../help/?v=224e851f45f6#web">사용 방법과 호환성</a> <a href="../rule-guide/?v=224e851f45f6" data-rule-guide-link>규칙 사용 가이드</a></p>
     </div>
     <noscript>이 도구를 사용하려면 JavaScript가 필요합니다.</noscript>
     <div class="layout">
@@ -55,8 +57,9 @@
         </fieldset>
         <section id="rule-editor" aria-labelledby="rule-heading">
           <h2 id="rule-heading">규칙 설정</h2>
+          <div data-user-text data-examples="listing quote"></div>
           <label for="rule-name">규칙 이름 (필수)</label>
-          <input id="rule-name" aria-required="true" placeholder="예: 배송" autocomplete="off">
+          <input id="rule-name" aria-required="true" autocomplete="off">
           <div class="fields">
             <div>
               <label for="rule-scope">대상 범위</label>
@@ -211,10 +214,10 @@
               <input id="sample-package" autocomplete="off" spellcheck="false">
             </div>
             <div class="heading-line"><label for="sample-title">시험 제목</label><label class="check small"><input id="title-missing" type="checkbox"> 제목 누락</label></div>
-            <textarea id="sample-title" rows="1" placeholder="예: 배송" spellcheck="false"></textarea>
+            <textarea id="sample-title" rows="1" spellcheck="false"></textarea>
 
             <div class="heading-line"><label for="sample-body">시험 본문</label><label class="check small"><input id="body-missing" type="checkbox"> 본문 누락</label></div>
-            <textarea id="sample-body" rows="2" placeholder="예: 배송 완료" spellcheck="false"></textarea>
+            <textarea id="sample-body" rows="2" spellcheck="false"></textarea>
 
             <label class="check small"><input id="sample-escaped" type="checkbox"> 시험 입력을 JSON 문자열로 해석</label>
             <div class="actions"><button type="submit" class="secondary">일치 시험</button>
@@ -265,7 +268,7 @@
           <select data-op><option value="CONTAINS">포함</option><option value="EQUALS">정확히 같음</option><option value="NOT_CONTAINS">포함하지 않음</option><option value="REGEX">정규식</option></select>
         </label>
       </div>
-      <label>조건 값 <textarea data-value rows="2" placeholder="예: 도착" spellcheck="false"></textarea></label>
+      <label>조건 값 <textarea data-value rows="2" spellcheck="false"></textarea></label>
       <div class="heading-line condition-actions">
         <span data-value-note class="hint" hidden>줄바꿈을 보존하려면 JSON 문자열 표기로 편집하세요.</span>
         <button type="button" class="text-button" data-remove>삭제</button>

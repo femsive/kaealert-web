@@ -1,0 +1,33 @@
+[data-examples]:not(.faq) {
+  margin-block: 1rem;
+  min-width: 0;
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+[data-examples] :is(h2,h3) { font-size: 1.05rem; margin: 0 0 .5rem; }
+[data-examples]:not(.faq) > details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-block: .5rem; }
+[data-examples]:not(.faq) > details > summary { cursor: pointer; min-height: 46px; padding: .75rem 1rem; font-weight: 650; color: var(--accent); }
+[data-examples]:not(.faq) > details > div { padding: 0 1rem .9rem; max-width: 78ch; }
+[data-examples]:not(.faq) p, .faq[data-examples] details[data-user-text] p, [data-example-note] { margin: .35rem 0; }
+[data-examples]:not(.faq) details > div > p, [data-example-note] { color: var(--muted); font-size: .92rem; }
+[data-examples] .example-message, [data-examples] blockquote {
+  background: var(--wash); border-inline-start: 3px solid var(--accent);
+  border-radius: 8px; padding: .8rem 1rem; margin: .8rem 0;
+}
+.example-message > * { display: block; white-space: pre-wrap; }
+.example-message small { color: var(--accent); margin-bottom: .3rem; }
+[data-examples] dl { margin: .8rem 0; }
+[data-examples] dt { font-weight: 700; }
+[data-examples] dt:first-child { color: var(--success); }
+[data-examples] dd { margin: 0 0 .6rem; }
+[data-examples] table { width: 100%; min-width: 0; border-collapse: collapse; table-layout: fixed; margin-block: 1rem; font-size: .94rem; }
+[data-examples] caption { text-align: start; font-weight: 700; }
+[data-examples] :is(td, th) { text-align: start; white-space: normal; padding: .4rem; border-bottom: 1px solid var(--line); }
+[data-examples] th:first-child { width: 25%; }
+[data-examples] th:last-child { width: 42%; }
+[data-examples]:not(.faq) > details > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+[data-examples]:lang(ko) { word-break: keep-all; }
+[data-examples]:lang(ja) { line-break: strict; word-break: normal; }
+
+[data-examples] .example-transfer a { display: inline-block; padding-block: .75rem; }
