@@ -10,25 +10,25 @@
   <script src="../assets/theme-54.js?v=d91108aa9eed"></script>
   <link rel="stylesheet" href="../assets/theme.css?v=7128bb738054">
   <link rel="stylesheet" href="../assets/rule-exchange/style.css?v=f748484b60">
-  <script type="module" src="../assets/rule-exchange/main.mjs?v=04ffdd6408ae"></script>
-  <script type="module" src="../assets/rule-exchange/i18n.mjs?v=2c4f0c45ff5a"></script>
+  <script type="module" src="../assets/rule-exchange/main-first.mjs?v=5a55e51cfe04"></script>
+  <script type="module" src="../assets/rule-exchange/i18n-first.mjs?v=fa7aa904fde4"></script>
   <link rel="stylesheet" href="../assets/redesign.css?v=615b807638">
-  <script type="module" src="../assets/rule-guide/links.mjs?v=6a171894bda7"></script>
+  <script type="module" src="../assets/rule-guide/links-first.mjs?v=cf743b785051"></script>
   <link rel="stylesheet" href="../assets/typography.css">
   <link rel="stylesheet" href="../assets/rule-exchange/editor.css?v=5113e8042567">
   <link rel="stylesheet" href="../assets/navigation.css?v=5c6178f21a0f">
   <link rel="stylesheet" href="../assets/examples.css?v=f5750938d4a6">
-  <script type="module" src="../assets/examples.mjs?v=78de1adcb845"></script>
+  <script type="module" src="../assets/examples-first.mjs?v=4143129e6baf"></script>
 </head>
 <body>
   <header class="top">
     <div class="shell top-content">
       <a class="wordmark" href="../">깨알</a>
       <nav class="site-nav" aria-label="주 메뉴">
-        <a href="../rules/?v=224e851f45f6" aria-current="page">규칙 만들기</a>
-        <a href="../help/?v=224e851f45f6">사용 설명서</a>
-        <a href="../help/?v=224e851f45f6#faq">FAQ</a>
-        <a href="../ai-guide/?v=224e851f45f6">외부 AI 안내</a>
+        <a href="../rules/?v=5cee46817fa0" aria-current="page">규칙 만들기</a>
+        <a href="../help/?v=5cee46817fa0">사용 설명서</a>
+        <a href="../help/?v=5cee46817fa0#faq">FAQ</a>
+        <a href="../ai-guide/?v=5cee46817fa0">외부 AI 안내</a>
         <a href="../privacy/?v=224e851f45f6">개인정보</a>
       </nav>
       <div class="site-preferences">
@@ -43,8 +43,8 @@
   <main class="shell">
     <div class="intro">
       <h1>알림 규칙·일정 만들기</h1>
-      <p class="tool-purpose">만든 JSON을 복사해 깨알 앱의 ‘규칙 → JSON 가져오기’에 붙여넣으세요.</p>
-      <p class="help-row hint"><a href="../help/?v=224e851f45f6#web">사용 방법과 호환성</a> <a href="../rule-guide/?v=224e851f45f6" data-rule-guide-link>규칙 사용 가이드</a></p>
+      <p class="tool-purpose">여기서 만든 규칙과 일정은 JSON으로 옮겨요. 앱에서 ‘규칙 → JSON 가져오기’를 열어 저장하세요.</p>
+      <p class="help-row hint"><a href="../help/?v=5cee46817fa0#web">사용 방법과 호환성</a> <a href="../rule-guide/?v=5cee46817fa0" data-rule-guide-link>규칙 사용 가이드</a></p>
     </div>
     <noscript>이 도구를 사용하려면 JavaScript가 필요합니다.</noscript>
     <div class="layout">
@@ -54,6 +54,7 @@
           <label class="check"><input id="use-mixed" type="checkbox"> 고급 규칙·묶음 (미리보기)</label>
           <label class="check"><input id="create-rule" type="checkbox" checked> 규칙 만들기</label>
           <label class="check"><input id="create-schedule" type="checkbox"> 일정 만들기</label>
+          <p class="hint" id="kind-tip">처음엔 ‘규칙 만들기’만 선택하세요. 사건을 세거나 반복 알람을 줄일 때는 고급 규칙을 사용하세요.</p>
         </fieldset>
         <section id="rule-editor" aria-labelledby="rule-heading">
           <h2 id="rule-heading">규칙 설정</h2>
@@ -62,17 +63,23 @@
           <input id="rule-name" aria-required="true" autocomplete="off">
           <div class="fields">
             <div>
-              <label for="rule-scope">대상 범위</label>
-              <select id="rule-scope"><option value="common">공통 규칙</option><option value="app">앱별 규칙</option></select>
+              <label for="rule-scope">적용할 앱</label>
+              <select id="rule-scope" aria-describedby="scope-tip"><option value="common">공통 규칙</option><option value="app">앱별 규칙</option></select>
+              <p class="hint" id="scope-tip">식별자를 알면 ‘앱별 규칙’, 모르면 ‘공통 규칙’으로 만드세요. 한 앱에만 쓰려면 가져온 뒤 앱을 지정하고 켜세요.</p>
+              <p class="hint"><a href="../help/?v=5cee46817fa0#no-app-id">식별자 없이 앱 지정하기</a></p>
             </div>
             <div>
-              <label for="rule-action">일치 시 동작</label>
-              <select id="rule-action"><option value="ALERT">알람 울리기</option><option value="SUPPRESS">무시하기</option></select>
+              <label for="rule-action">조건에 맞으면</label>
+              <select id="rule-action" aria-describedby="action-tip"><option value="ALERT">알람 울리기</option><option value="SUPPRESS">무시하기</option></select>
+              <p class="hint" id="action-tip">‘무시하기’는 깨알 알람만 건너뛰어요. 원래 알림은 그대로예요.</p>
             </div>
           </div>
           <div id="package-field" hidden>
-            <label for="rule-package">앱 패키지명 (필수)</label>
-            <input id="rule-package" aria-required="true" placeholder="com.example.app" autocomplete="off" spellcheck="false">
+            <label for="rule-package">앱 식별자 (패키지명, 필수)</label>
+            <input id="rule-package" aria-describedby="id-tip" aria-required="true" placeholder="com.example.app" autocomplete="off" spellcheck="false">
+            <p class="hint" id="id-tip">앱 이름 대신 ‘설정 → 알림 이력’에서 해당 알림을 열고 ‘기록된 앱 식별자’를 그대로 입력하세요.</p>
+            <a class="hint" href="../help/?v=5cee46817fa0#app-id">앱 식별자 찾기</a>
+            <p class="hint"><a href="../help/?v=5cee46817fa0#no-app-id">식별자 없이 앱 지정하기</a></p>
           </div>
           <input id="rule-enabled" type="checkbox" hidden disabled>
           <div id="mixed-rule-options" class="section-divider" hidden>
@@ -86,7 +93,7 @@
             <label for="mixed-schedule">연결할 묶음 일정</label>
             <select id="mixed-schedule"><option value="">일정 없음</option></select>
             <div id="mixed-stateful" hidden>
-              <p class="hint">대상 범위에서 앱별 규칙을 선택하세요. 고급 규칙에서 알람을 막지 않았다면 일반 규칙과 앱의 기본 동작 등이 울릴지 결정합니다.</p>
+              <p class="hint">‘적용할 앱’에서 앱별 규칙을 선택하세요. 고급 규칙이 막지 않으면 일반 규칙과 앱 기본 동작 등이 알람을 결정해요.</p>
               <div id="mixed-first" hidden>
                 <label>알람을 울리지 않을 서로 다른 사건 수 (0~100) <input id="mixed-count" inputmode="numeric" value="2"></label>
                 <p class="hint">일정이 필요합니다. 위에서 ‘일정 만들기’를 선택하거나 묶음에 추가한 일정을 고르세요.</p>
@@ -110,15 +117,18 @@
               <span id="condition-count" class="hint"></span>
             </div>
             <div class="match-row">
-              <label for="rule-match">조건 조합</label>
-              <select id="rule-match"><option value="ALL">모든 조건</option><option value="ANY">조건 중 하나</option></select>
+              <label for="rule-match">조건 확인 방식</label>
+              <select id="rule-match" aria-describedby="match-tip"><option value="ALL">모든 조건</option><option value="ANY">조건 중 하나</option></select>
+              <p class="hint" id="match-tip">제외할 단어도 있다면 ‘모든 조건’을 고르세요. ‘조건 중 하나’는 하나만 맞아도 돼요.</p>
             </div>
+            <details><summary>제목과 본문에서 문구 찾는 법</summary><p>제목은 알림의 머리말, 본문은 그 아래의 메시지예요. 일부만 찾으면 ‘포함’, 전체가 같아야 하면 ‘정확히 같음’, 특정 문구가 없어야 하면 ‘포함하지 않음’을 고르세요. 내용 자체가 없으면 제외 조건도 맞지 않아요.</p></details>
             <div id="conditions"></div>
             <button type="button" class="secondary" id="add-condition">조건 추가</button>
           </div>
         </section>
         <section id="schedule-editor" class="section-divider" aria-labelledby="schedule-heading" hidden>
           <h2 id="schedule-heading">일정 설정</h2>
+          <p class="hint" id="time-tip">일정은 규칙을 적용할 시간이에요. 시작 시각에 저절로 울리지 않아요. 새 규칙에 연결하려면 규칙과 일정을 함께 만드세요.</p>
           <label for="schedule-name">일정 이름 (필수)</label>
           <input id="schedule-name" aria-required="true" maxlength="80" autocomplete="off">
           <div class="fields">
@@ -210,7 +220,7 @@
           <p class="hint">예시 문구가 조건에 맞는지만 확인합니다. 실제 알림 수신이나 알람 재생은 시험하지 않습니다.</p>
           <form id="trial-form" novalidate>
             <div id="sample-package-field" hidden>
-              <label for="sample-package">시험 패키지</label>
+              <label for="sample-package">시험할 앱 식별자</label>
               <input id="sample-package" autocomplete="off" spellcheck="false">
             </div>
             <div class="heading-line"><label for="sample-title">시험 제목</label><label class="check small"><input id="title-missing" type="checkbox"> 제목 누락</label></div>
@@ -233,6 +243,7 @@
           <textarea id="output" class="code" rows="6" readonly spellcheck="false" placeholder="유효한 규칙 또는 일정을 만들면 여기에 표시됩니다."></textarea>
           <p id="compatibility-status" class="status" role="status"></p>
           <div id="copy-status" class="status" role="status"></div>
+          <a class="hint" href="../help/?v=5cee46817fa0#import">앱에서 저장하고 켜는 방법</a>
           <details>
             <summary>JSON 검사 및 기존 단일 규칙 불러오기</summary>
             <label for="json-input">JSON 붙여넣기</label>
@@ -261,14 +272,14 @@
     <fieldset>
       <legend></legend>
       <div class="fields">
-        <label>비교 대상
+        <label>확인할 내용
           <select data-field><option value="BODY">본문</option><option value="TITLE">제목</option><option value="TITLE_OR_BODY">제목 또는 본문</option></select>
         </label>
-        <label>비교 방식
+        <label>찾는 방법
           <select data-op><option value="CONTAINS">포함</option><option value="EQUALS">정확히 같음</option><option value="NOT_CONTAINS">포함하지 않음</option><option value="REGEX">정규식</option></select>
         </label>
       </div>
-      <label>조건 값 <textarea data-value rows="2" spellcheck="false"></textarea></label>
+      <label>찾을 단어 또는 숫자 <textarea data-value rows="2" spellcheck="false"></textarea></label>
       <div class="heading-line condition-actions">
         <span data-value-note class="hint" hidden>줄바꿈을 보존하려면 JSON 문자열 표기로 편집하세요.</span>
         <button type="button" class="text-button" data-remove>삭제</button>
