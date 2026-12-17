@@ -10,23 +10,23 @@
   <script src="../assets/theme-54.js?v=d91108aa9eed"></script>
   <link rel="stylesheet" href="../assets/theme.css?v=7128bb738054">
   <link rel="stylesheet" href="../assets/rule-exchange/style.css">
-  <script type="module" src="../assets/rule-exchange/i18n-first.mjs?v=fa7aa904fde4"></script>
+  <script type="module" src="../assets/rule-exchange/i18n-alarm30.mjs?v=b0664c2e2a35"></script>
   <link rel="stylesheet" href="../assets/redesign.css">
-  <script type="module" src="../assets/rule-guide/links-first.mjs?v=cf743b785051"></script>
+  <script type="module" src="../assets/rule-guide/links-import29.mjs?v=13547d21d4b4"></script>
   <link rel="stylesheet" href="../assets/typography.css">
   <link rel="stylesheet" href="../assets/navigation.css?v=5c6178f21a0f">
   <link rel="stylesheet" href="../assets/examples.css?v=f5750938d4a6">
-  <script type="module" src="../assets/examples-first.mjs?v=4143129e6baf"></script>
+  <script type="module" src="../assets/examples-import29.mjs?v=0cced6176965"></script>
 </head>
 <body>
   <header class="top">
     <div class="shell top-content">
       <a class="wordmark" href="../">깨알</a>
       <nav class="site-nav" aria-label="주 메뉴">
-        <a href="../rules/?v=5cee46817fa0">규칙 만들기</a>
-        <a href="../help/?v=5cee46817fa0" aria-current="page">사용 설명서</a>
-        <a href="../help/?v=5cee46817fa0#faq">FAQ</a>
-        <a href="../ai-guide/?v=5cee46817fa0">외부 AI 안내</a>
+        <a href="../rules/?v=90930b5b0b4e">규칙 만들기</a>
+        <a href="../help/?v=90930b5b0b4e" aria-current="page">사용 설명서</a>
+        <a href="../help/?v=90930b5b0b4e#faq">FAQ</a>
+        <a href="../ai-guide/?v=90930b5b0b4e">외부 AI 안내</a>
         <a href="../privacy/?v=224e851f45f6">개인정보</a>
       </nav>
       <div class="site-preferences">
@@ -42,7 +42,7 @@
     <div class="intro">
       <h1>깨알 도움말</h1>
 
-      <p class="hint"><a href="../rule-guide/?v=5cee46817fa0" data-rule-guide-link>규칙 사용 가이드</a></p>
+      <p class="hint"><a href="../rule-guide/?v=90930b5b0b4e" data-rule-guide-link>규칙 사용 가이드</a></p>
     </div>
 
 
@@ -72,19 +72,16 @@
       <section class="card" aria-labelledby="web">
         <h2 id="web">웹에서 규칙과 일정 만들기</h2>
         <p>JSON은 규칙과 일정을 깨알로 옮길 때 쓰는 설정 데이터예요. 웹에서 만들거나 복사해도 앱에는 아직 저장되지 않아요.</p>
+        <h3 id="no-app-id">앱 식별자를 모르시나요?</h3>
+        <p>알람을 울리는 일반 규칙부터 만들어 보세요. 깨알 0.1.25 이상에서는 웹에 앱 식별자를 입력하지 않아도 가져오기 완료 화면에서 등록한 앱을 고를 수 있어요.</p>
+        <ol>
+          <li>웹 ‘규칙 만들기’에서 ‘공통 규칙’을 선택하고 ‘JSON 만들기’를 누르세요. 결과에서 ‘전체 복사’를 누르세요.</li>
+          <li><a href="#import">깨알에서 JSON을 가져와 저장하세요.</a></li>
+        </ol>
         <h3 id="app-id">앱 식별자 찾기</h3>
         <p>앱별 규칙을 만들 때는 등록한 앱의 식별자(패키지명)를 입력하세요. 깨알의 ‘설정 → 알림 이력’에서 그 앱의 알림을 열고, ‘알림 이력 상세’의 ‘기록된 앱 식별자’를 점까지 그대로 적으세요.</p>
-        <p><a href="#no-app-id">식별자 없이 앱 지정하기</a></p>
-        <h3 id="no-app-id">앱 식별자를 모르시나요?</h3>
-        <p>일반 규칙은 공통 규칙으로 만들어 가져온 뒤 앱을 지정할 수 있어요. 모든 감시 앱에 쓰려면 공통 규칙을 유지하세요.</p>
-        <ol>
-          <li>웹 ‘규칙 만들기’에서 ‘공통 규칙’을 선택하고, 만든 JSON을 ‘전체 복사’로 복사하세요.</li>
-          <li><a href="#import">깨알에서 JSON을 가져와 저장하세요.</a></li>
-          <li>‘규칙 → 일반 규칙’에서 가져온 규칙의 ‘편집’을 누르세요. ‘1. 어디에서?’의 ‘적용 대상’에서 등록한 앱을 골라 ‘저장’을 누르세요.</li>
-          <li>적용 대상이 원하는 앱인지 확인한 뒤 규칙의 ‘사용’ 스위치를 켜세요. 앱을 고르기 전에 공통 규칙을 켜면 모든 감시 앱에 적용될 수 있어요.</li>
-        </ol>
         <h3>웹에서 만들 항목 고르기</h3>
-        <p><a href="../rules/?v=5cee46817fa0">규칙 만들기</a>의 <strong>만들 항목</strong>에서 필요한 항목을 선택하세요.</p>
+        <p><a href="../rules/?v=90930b5b0b4e">규칙 만들기</a>의 <strong>만들 항목</strong>에서 필요한 항목을 선택하세요.</p>
         <ul>
           <li><strong>규칙만</strong> 선택하면 이름·감시 범위·조건·동작을 담은 규칙을 만듭니다.</li>
           <li><strong>일정만</strong> 선택하면 이름·시간대·시간 구간 또는 반복 설정을 담은 일정을 만듭니다.</li>
@@ -103,10 +100,29 @@
         <ol>
           <li><strong>규칙 → JSON 가져오기</strong><br><span>‘JSON 직접 붙여넣기’를 눌러 입력란을 열고 복사한 내용을 모두 붙여넣으세요. 일정만 옮길 때도 같아요.</span></li>
           <li><strong>내용 확인</strong><br><span>대상 앱, 항목 수, 조건, 연결 일정과 시간대·날짜·시간, 사용 상태를 확인하세요. 경고가 있으면 저장 전에 읽어 보세요.</span></li>
-          <li><strong>새 규칙 저장</strong> 또는 <strong>새 항목 저장</strong><br><span>저장 후 규칙과 일정 목록을 열어 연결한 일정 이름이 같은지 확인하세요.</span></li>
-          <li>한 앱에만 쓸 공통 일반 규칙은 켜기 전에 적용 대상을 바꾸세요. <a href="#no-app-id">적용 앱을 바꾸는 방법</a></li>
-          <li>사용할 규칙과 연결한 일정을 켜고 적용 시간을 확인하세요. 알림 접근이 허용됐는지, 전체 감시와 앱별 감시가 켜졌는지도 확인하세요.</li>
+          <li><strong>새 규칙 저장</strong> 또는 <strong>새 항목 저장</strong><br><span>일정이 연결돼 있으면 저장한 뒤 목록에서 연결 일정 이름을 확인하세요.</span></li>
         </ol>
+        <h3 id="after-import">가져온 일반 알람 규칙 사용하기</h3>
+        <p>가져오기 완료 화면에서 ‘적용할 앱 선택’을 누르고 홈에 등록한 감시 앱을 고르세요. 한 앱이 아니라 전체에 적용하려면 ‘모든 감시 앱’을 고르세요.</p>
+        <ul>
+          <li><strong>지금 사용하기</strong> <span>선택한 새 규칙을 켜요.</span></li>
+          <li><strong>적용 앱만 저장</strong> <span>고른 앱만 저장하고 규칙은 꺼 둬요.</span></li>
+          <li><strong>나중에</strong> <span>가져온 상태를 유지해요. 나중에 규칙 목록에서 설정할 수 있어요.</span></li>
+        </ul>
+        <p>규칙을 켜도 전체 감시, 앱별 감시, 연결 일정, 알림 접근 권한은 바뀌지 않아요. 감시와 알림 접근이 켜져 있고 연결 일정이 적용되는 시간에 받은 알림을 확인해요.</p>
+        <details>
+          <summary>여러 규칙·일정 또는 다른 종류를 가져올 때</summary>
+          <ul>
+            <li>앱별 규칙은 JSON에 지정된 앱이 표시돼요. 다시 고를 필요가 없어요. 대상이 다르면 저장하기 전에 JSON을 확인하세요.</li>
+            <li>일반 알람 규칙이 여러 개면 지금 사용할 규칙만 체크하세요. 체크하지 않은 새 규칙은 꺼진 상태로 남아요.</li>
+            <li>일정만 가져오면 저장 결과가 표시돼요. 고급 규칙이나 ‘무시하기’ 규칙은 완료 화면에서 바로 켜지 않아요. ‘규칙 목록 보기’에서 적용 앱과 사용 상태를 확인하세요.</li>
+            <li>앱이 목록에 없으면 ‘나중에’를 누르고 홈의 ‘감시 앱 추가’에서 등록하세요. 그다음 규칙을 편집해 적용 대상을 고르세요.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>깨알 0.1.24 이하에서 적용 앱 지정하기</summary>
+          <p>가져와 저장한 뒤 ‘규칙 → 일반 규칙’에서 해당 규칙을 편집하세요. ‘1. 어디에서?’의 ‘적용 대상’에서 앱을 고르고 저장한 다음, 필요할 때 ‘사용’ 스위치를 켜세요.</p>
+        </details>
         <p>깨알이 지원하는 규칙 JSON만 가져올 수 있습니다. 이전 업무 전용 키나 조건은 지원하지 않습니다. 백업은 앱의 복원 메뉴에서 열며, 지원하지 않는 파일은 데이터 교체 전에 거부됩니다.</p>
       </section>
     <section class="card">
@@ -130,17 +146,29 @@
           <li>연결한 일정이 있다면 켜져 있나요? 알림이 온 때가 적용 시간 안이었나요?</li>
           </ol>
           <p>여전히 울리지 않으면 ‘설정 → 알림 이력’을 여세요. 알람을 울리기로 했다면 재생 상태와 출력·음량을 확인하세요. 울리지 않기로 했다면 다른 규칙의 순서, 고급 규칙의 억제와 앱 기본 동작을 살펴보세요. 기록이 없다면 기기의 백그라운드 제한도 확인하세요.</p>
+          <p><a href="#alarm-sound-failure">알람 소리를 시작하지 못했다는 안내가 보이나요?</a></p>
+          </details>
+          <details id="alarm-sound-failure">
+            <summary>알람 소리가 울리지 않으면 어떻게 되나요?</summary>
+            <p>깨알이 처음에 휴대전화에 알람 소리를 낼 수 있는지 요청했을 때, 휴대전화가 허용하지 않거나 요청 중 오류가 나면 다음과 같이 안내해요.</p>
+            <ul>
+              <li>진동 설정이 켜져 있으면 짧게 진동을 요청해요.</li>
+              <li>알림 설정이 허용하면 소리 없이 실패 안내를 보내요.</li>
+            </ul>
+            <p>휴대전화 설정에 따라 진동이나 안내가 전달되지 않을 수도 있어요.</p>
+            <p>홈 화면의 실패 안내를 열면 발생 시각과 확인 가능한 원인을 볼 수 있어요. 이후 다른 알람이 재생된 것을 앱에서 확인하면 그 시각도 표시돼요.</p>
+            <p>‘확인 완료’를 누르면 홈 안내가 닫혀요. 진단 기록은 남아요.</p>
           </details>
           <details><summary>울리는 알람을 어떻게 멈추나요?</summary><p>깨알에 표시된 알람 중지 버튼을 누르세요. Android 알림창에 깨알 알람이 표시되면 그곳의 중지 버튼도 사용할 수 있습니다.</p></details>
 <details><summary>백업과 복원은 어디에서 하나요?</summary><p>설정에서 백업·복원을 엽니다. 복원 전 미리보기에서 포함된 데이터와 교체 범위를 확인하세요. 현재 규칙과 일정이 교체될 수 있습니다. Pro 구매 복원은 별도 메뉴입니다.</p></details>
-<details><summary>앱 식별자를 모르면 어떻게 하나요?</summary><p>웹에서 일반 규칙을 공통 규칙으로 만든 뒤 깨알에 가져오세요. 규칙 목록에서 원하는 앱을 지정하고 저장한 다음 켜세요. <a href="#no-app-id">단계별 방법 보기</a></p></details>
+<details><summary>앱 식별자를 모르면 어떻게 하나요?</summary><p>일반 알람 규칙을 ‘공통 규칙’으로 만들고 가져오세요. 한 앱에서만 쓰려면 가져오기 완료 화면에서 그 앱을 고르세요. <a href="#import">단계별 방법 보기</a></p></details>
 <details><summary>감시할 앱을 어떻게 등록하나요?</summary><p>깨알 홈의 감시 앱 추가 화면에서 설치된 앱을 선택해 등록하세요. 앱 등록과 Android 알림 접근 허용은 각각 확인해야 합니다.</p></details>
           <details><summary>알림 접근 권한은 왜 필요한가요?</summary><p>다른 앱이 게시한 Android 알림의 제목과 본문을 깨알이 받아 조건을 판정하는 데 필요합니다. 감시 대상 앱을 등록해도 이 권한은 자동으로 허용되지 않습니다.</p></details>
           <details><summary>전체 감시가 꺼져 있으면 어떻게 되나요?</summary><p>깨알은 새 수신 알림의 감시를 중단합니다. 원래 앱의 알림은 해당 앱과 Android 설정에 따라 계속 표시될 수 있습니다.</p></details>
           <details><summary>일정이 있으면 언제 알람이 동작하나요?</summary><p>연결한 일정이 켜져 있으면, 지정한 시간에 받은 알림에만 그 규칙을 적용합니다. 알람이 울리려면 감시와 권한이 필요하며 규칙의 동작과 다른 규칙에도 영향을 받습니다.</p></details>
           <details><summary>일반 알림 게시 권한과 알림 접근 권한은 무엇이 다른가요?</summary><p>일반 알림 게시 권한은 깨알이 자체 알림을 표시하는 데 사용합니다. 알림 접근 권한은 깨알이 다른 앱의 Android 알림을 읽는 데 사용합니다.</p></details>
           <details><summary>이미 저장한 일정에 규칙을 연결하려면?</summary><p>깨알에서 규칙을 열어 일정을 선택하세요. 웹에서 규칙과 일정을 함께 만들면 새 일정에 새 규칙이 연결됩니다.</p></details>
-          <details><summary>가져오기가 안 되면 무엇을 확인하나요?</summary><p><a href="../rules/?v=5cee46817fa0">규칙 만들기</a>에서 JSON 검사로 파일을 확인하세요. 앱에서 형식을 지원하지 않는다고 나오면 비공개 테스트에 참여한 계정으로 Google Play의 업데이트를 확인하세요.</p></details>
+          <details><summary>가져오기가 안 되면 무엇을 확인하나요?</summary><p><a href="../rules/?v=90930b5b0b4e">규칙 만들기</a>에서 JSON 검사로 파일을 확인하세요. 앱에서 형식을 지원하지 않는다고 나오면 비공개 테스트에 참여한 계정으로 Google Play의 업데이트를 확인하세요.</p></details>
           <details><summary>일정이 포함된 파일을 가져올 수 없다면?</summary><p>설치된 앱이 규칙만 가져올 수 있다면 웹에서 규칙만 만들고, 일정은 앱에서 직접 설정하세요. 가져오기 메뉴 자체가 없다면 Google Play에서 업데이트를 확인하세요.</p></details>
           <details><summary>무료 한도와 Pro 조건은 어떻게 적용되나요?</summary><p>무료 한도는 사용자 규칙 5개와 일정 3개입니다. 사용자 규칙은 공통·앱별과 활성·비활성을 함께 셉니다. 반복 일정과 특정 날짜 선택 일정을 새로 추가하려면 Pro가 필요합니다. 웹에서 JSON을 만들 수 있어도 앱에서 한도와 사용 권한을 다시 확인합니다.</p></details>
           <details><summary>중복이나 겹침 경고가 나오면 어떻게 하나요?</summary><p>내용이 같은 기존 항목이 있으면 가져오기를 차단합니다. 이름만 같고 내용이 다르면 별도 항목으로 추가할지 확인합니다. 별개 일정의 시간 겹침은 안내로 표시하며 앱에서 함께 보관할 수 있습니다. 반복이 포함된 겹침 확인은 한 달 범위에서 이뤄집니다. 같은 일정 안의 명시 구간이 서로 겹치면 수정해야 합니다.</p></details>

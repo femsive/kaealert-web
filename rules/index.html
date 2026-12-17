@@ -10,25 +10,25 @@
   <script src="../assets/theme-54.js?v=d91108aa9eed"></script>
   <link rel="stylesheet" href="../assets/theme.css?v=7128bb738054">
   <link rel="stylesheet" href="../assets/rule-exchange/style.css?v=f748484b60">
-  <script type="module" src="../assets/rule-exchange/main-first.mjs?v=5a55e51cfe04"></script>
-  <script type="module" src="../assets/rule-exchange/i18n-first.mjs?v=fa7aa904fde4"></script>
+  <script type="module" src="../assets/rule-exchange/main-import29.mjs?v=bb0fca58544b"></script>
+  <script type="module" src="../assets/rule-exchange/i18n-import29.mjs?v=d91fd4a3559b"></script>
   <link rel="stylesheet" href="../assets/redesign.css?v=615b807638">
-  <script type="module" src="../assets/rule-guide/links-first.mjs?v=cf743b785051"></script>
+  <script type="module" src="../assets/rule-guide/links-import29.mjs?v=13547d21d4b4"></script>
   <link rel="stylesheet" href="../assets/typography.css">
   <link rel="stylesheet" href="../assets/rule-exchange/editor.css?v=5113e8042567">
   <link rel="stylesheet" href="../assets/navigation.css?v=5c6178f21a0f">
   <link rel="stylesheet" href="../assets/examples.css?v=f5750938d4a6">
-  <script type="module" src="../assets/examples-first.mjs?v=4143129e6baf"></script>
+  <script type="module" src="../assets/examples-import29.mjs?v=0cced6176965"></script>
 </head>
 <body>
   <header class="top">
     <div class="shell top-content">
       <a class="wordmark" href="../">깨알</a>
       <nav class="site-nav" aria-label="주 메뉴">
-        <a href="../rules/?v=5cee46817fa0" aria-current="page">규칙 만들기</a>
-        <a href="../help/?v=5cee46817fa0">사용 설명서</a>
-        <a href="../help/?v=5cee46817fa0#faq">FAQ</a>
-        <a href="../ai-guide/?v=5cee46817fa0">외부 AI 안내</a>
+        <a href="../rules/?v=90930b5b0b4e" aria-current="page">규칙 만들기</a>
+        <a href="../help/?v=90930b5b0b4e">사용 설명서</a>
+        <a href="../help/?v=90930b5b0b4e#faq">FAQ</a>
+        <a href="../ai-guide/?v=90930b5b0b4e">외부 AI 안내</a>
         <a href="../privacy/?v=224e851f45f6">개인정보</a>
       </nav>
       <div class="site-preferences">
@@ -44,7 +44,7 @@
     <div class="intro">
       <h1>알림 규칙·일정 만들기</h1>
       <p class="tool-purpose">여기서 만든 규칙과 일정은 JSON으로 옮겨요. 앱에서 ‘규칙 → JSON 가져오기’를 열어 저장하세요.</p>
-      <p class="help-row hint"><a href="../help/?v=5cee46817fa0#web">사용 방법과 호환성</a> <a href="../rule-guide/?v=5cee46817fa0" data-rule-guide-link>규칙 사용 가이드</a></p>
+      <p class="help-row hint"><a href="../help/?v=90930b5b0b4e#web">사용 방법과 호환성</a> <a href="../rule-guide/?v=90930b5b0b4e" data-rule-guide-link>규칙 사용 가이드</a></p>
     </div>
     <noscript>이 도구를 사용하려면 JavaScript가 필요합니다.</noscript>
     <div class="layout">
@@ -65,8 +65,8 @@
             <div>
               <label for="rule-scope">적용할 앱</label>
               <select id="rule-scope" aria-describedby="scope-tip"><option value="common">공통 규칙</option><option value="app">앱별 규칙</option></select>
-              <p class="hint" id="scope-tip">식별자를 알면 ‘앱별 규칙’, 모르면 ‘공통 규칙’으로 만드세요. 한 앱에만 쓰려면 가져온 뒤 앱을 지정하고 켜세요.</p>
-              <p class="hint"><a href="../help/?v=5cee46817fa0#no-app-id">식별자 없이 앱 지정하기</a></p>
+              <p class="hint" id="scope-tip">앱 식별자가 없어도 만들 수 있어요. ‘공통 규칙’으로 만든 일반 알람 규칙은 깨알에 저장한 뒤 완료 화면에서 적용할 앱을 고르세요.</p>
+              <p class="hint"><a href="../help/?v=90930b5b0b4e#no-app-id">식별자 없이 앱 지정하기</a></p>
             </div>
             <div>
               <label for="rule-action">조건에 맞으면</label>
@@ -78,8 +78,8 @@
             <label for="rule-package">앱 식별자 (패키지명, 필수)</label>
             <input id="rule-package" aria-describedby="id-tip" aria-required="true" placeholder="com.example.app" autocomplete="off" spellcheck="false">
             <p class="hint" id="id-tip">앱 이름 대신 ‘설정 → 알림 이력’에서 해당 알림을 열고 ‘기록된 앱 식별자’를 그대로 입력하세요.</p>
-            <a class="hint" href="../help/?v=5cee46817fa0#app-id">앱 식별자 찾기</a>
-            <p class="hint"><a href="../help/?v=5cee46817fa0#no-app-id">식별자 없이 앱 지정하기</a></p>
+            <a class="hint" href="../help/?v=90930b5b0b4e#app-id">앱 식별자 찾기</a>
+            <p class="hint"><a href="../help/?v=90930b5b0b4e#no-app-id">식별자 없이 앱 지정하기</a></p>
           </div>
           <input id="rule-enabled" type="checkbox" hidden disabled>
           <div id="mixed-rule-options" class="section-divider" hidden>
@@ -243,7 +243,7 @@
           <textarea id="output" class="code" rows="6" readonly spellcheck="false" placeholder="유효한 규칙 또는 일정을 만들면 여기에 표시됩니다."></textarea>
           <p id="compatibility-status" class="status" role="status"></p>
           <div id="copy-status" class="status" role="status"></div>
-          <a class="hint" href="../help/?v=5cee46817fa0#import">앱에서 저장하고 켜는 방법</a>
+          <a class="hint" href="../help/?v=90930b5b0b4e#import">가져온 뒤 적용 앱 고르기</a>
           <details>
             <summary>JSON 검사 및 기존 단일 규칙 불러오기</summary>
             <label for="json-input">JSON 붙여넣기</label>
